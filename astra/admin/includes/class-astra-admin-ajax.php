@@ -81,6 +81,7 @@ class Astra_Admin_Ajax {
 		add_action( 'wp_ajax_astra_recommended_plugin_activate', array( $this, 'required_plugin_activate' ) );
 		add_action( 'wp_ajax_astra_recommended_plugin_deactivate', array( $this, 'required_plugin_deactivate' ) );
 		add_action( 'wp_ajax_astra_load_google_fonts', array( $this, 'load_google_fonts' ) );
+		add_action( 'wp_ajax_astra_zip_ai_nudge_clicked', array( $this, 'zip_ai_nudge_clicked' ) );
 	}
 
 	/**
@@ -103,6 +104,25 @@ class Astra_Admin_Ajax {
 				'enable_mcp_server'     => 'bool',
 			)
 		);
+	}
+
+	/**
+	 * Record a click on the dashboard Zip AI redesign nudge.
+	 *
+	 * @since 4.14.6
+	 * @return void
+	 */
+	public function zip_ai_nudge_clicked() {
+		if ( ! check_ajax_referer( 'astra_update_admin_setting', 'security', false ) ) {
+			wp_send_json_error( array( 'message' => $this->get_error_msg( 'nonce' ) ) );
+		}
+
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_send_json_error( array( 'message' => $this->get_error_msg( 'permission' ) ) );
+		}
+
+		Astra_BSF_Analytics::track_zip_ai_nudge_click();
+		wp_send_json_success();
 	}
 
 	/**

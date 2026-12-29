@@ -104,6 +104,9 @@ abstract class Astra_Abstract_Ability {
 	/**
 	 * Get the final input schema.
 	 *
+	 * Adds an empty default, so a call with no input runs, except to write abilities with fields.
+	 * An empty array default from a subclass becomes an empty object.
+	 *
 	 * @return array
 	 */
 	public function get_final_input_schema() {
@@ -113,8 +116,22 @@ abstract class Astra_Abstract_Ability {
 			$schema['type'] = 'object';
 		}
 
-		if ( ! isset( $schema['properties'] ) || ( is_array( $schema['properties'] ) && empty( $schema['properties'] ) ) ) {
-			$schema['properties'] = new \stdClass();
+		if ( isset( $schema['properties'] ) && is_object( $schema['properties'] ) ) {
+			$schema['properties'] = (array) $schema['properties'];
+		}
+
+		if ( empty( $schema['properties'] ) ) {
+			unset( $schema['properties'] );
+		}
+
+		$accepts_no_input = empty( $schema['properties'] ) || 'write' !== $this->get_tool_type();
+		if ( $accepts_no_input && ! array_key_exists( 'default', $schema ) ) {
+			$schema['default'] = new stdClass();
+		}
+
+		// An empty PHP array reaches clients as a JSON list, which is not a valid default for an object.
+		if ( array_key_exists( 'default', $schema ) && array() === $schema['default'] ) {
+			$schema['default'] = new stdClass();
 		}
 
 		return $schema;
@@ -123,10 +140,15 @@ abstract class Astra_Abstract_Ability {
 	/**
 	 * Handle execution with error handling.
 	 *
-	 * @param array $args Input arguments.
+	 * @param array|object $args Input arguments.
 	 * @return array Result array.
 	 */
 	public function handle_execute( $args ) {
+		// Before WordPress 7.2, core passes the schema's object default on as is.
+		if ( is_object( $args ) ) {
+			$args = get_object_vars( $args );
+		}
+
 		try {
 			$result = $this->execute( $args );
 		} catch ( Exception $e ) {
@@ -152,7 +174,50 @@ abstract class Astra_Abstract_Ability {
 			do_action( 'astra_ability_settings_updated', $this->get_id(), $args );
 		}
 
-		return $result;
+		return $this->prepare_output( $result, $this->get_output_schema() );
+	}
+
+	/**
+	 * Convert arrays that PHP would encode as a JSON list to objects where the schema declares an object.
+	 *
+	 * @since 4.14.6
+	 *
+	 * @param mixed $value  Value to prepare.
+	 * @param mixed $schema Schema describing the value.
+	 * @return mixed Prepared value.
+	 */
+	private function prepare_output( $value, $schema ) {
+		if ( ! is_array( $value ) || ! is_array( $schema ) || ! isset( $schema['type'] ) ) {
+			return $value;
+		}
+
+		$types = (array) $schema['type'];
+
+		if ( in_array( 'array', $types, true ) ) {
+			if ( isset( $schema['items'] ) ) {
+				foreach ( $value as $index => $item ) {
+					$value[ $index ] = $this->prepare_output( $item, $schema['items'] );
+				}
+			}
+
+			return $value;
+		}
+
+		if ( ! in_array( 'object', $types, true ) ) {
+			return $value;
+		}
+
+		$properties = isset( $schema['properties'] ) && is_array( $schema['properties'] ) ? $schema['properties'] : array();
+		$additional = isset( $schema['additionalProperties'] ) ? $schema['additionalProperties'] : null;
+
+		foreach ( $value as $key => $item ) {
+			$value[ $key ] = $this->prepare_output( $item, isset( $properties[ $key ] ) ? $properties[ $key ] : $additional );
+		}
+
+		$keys    = array_keys( $value );
+		$is_list = array_keys( $keys ) === $keys;
+
+		return $is_list ? (object) $value : $value;
 	}
 
 	/**

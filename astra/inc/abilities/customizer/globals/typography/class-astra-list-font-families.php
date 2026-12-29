@@ -99,6 +99,12 @@ class Astra_List_Font_Families extends Astra_Abstract_Ability {
 				'statistics' => array(
 					'type'        => 'object',
 					'description' => 'Font count statistics by category.',
+					'properties'  => array(
+						'by_category' => array(
+							'type'        => 'object',
+							'description' => 'Number of fonts in each category.',
+						),
+					),
 				),
 				'filters'    => array(
 					'type'        => 'object',

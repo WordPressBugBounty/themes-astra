@@ -340,21 +340,21 @@ final class Astra_Builder_Helper {
 	/**
 	 * Header Desktop Items
 	 *
-	 * @var array
+	 * @var array|null
 	 */
 	public static $header_desktop_items = null;
 
 	/**
 	 * Footer Desktop Items
 	 *
-	 * @var array
+	 * @var array|null
 	 */
 	public static $footer_desktop_items = null;
 
 	/**
 	 * Header Mobile Items
 	 *
-	 * @var array
+	 * @var array|null
 	 */
 	public static $header_mobile_items = null;
 

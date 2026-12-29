@@ -70,6 +70,41 @@ class Astra_Get_Header_Builder_Design extends Astra_Abstract_Ability {
 	}
 
 	/**
+	 * Get output schema.
+	 *
+	 * @since 4.14.6
+	 * @return array
+	 */
+	public function get_output_schema() {
+		$row_schema = array(
+			'type'        => 'object',
+			'description' => 'Header row design options.',
+			'properties'  => array(
+				'background' => array(
+					'type'        => 'object',
+					'description' => 'Background settings per device.',
+				),
+				'padding'    => array(
+					'type'        => 'object',
+					'description' => 'Padding per device.',
+				),
+				'margin'     => array(
+					'type'        => 'object',
+					'description' => 'Margin per device.',
+				),
+			),
+		);
+
+		return $this->build_output_schema(
+			array(
+				'above'   => $row_schema,
+				'primary' => $row_schema,
+				'below'   => $row_schema,
+			)
+		);
+	}
+
+	/**
 	 * Get examples.
 	 *
 	 * @return array

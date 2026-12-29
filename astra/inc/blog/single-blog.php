@@ -233,8 +233,13 @@ if ( ! function_exists( 'astra_theme_comment' ) ) {
 function astra_adjacent_post_links_title( $output, $format, $link, $post, $adjacent ) {
 	/** @psalm-suppress PossiblyInvalidPropertyFetch */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
 	if ( ! empty( $post->post_title ) ) {
-		/** @psalm-suppress PossiblyInvalidPropertyFetch */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
-		$output = str_replace( 'href="', 'title="' . esc_attr( $post->post_title ) . '" href="', $output );
+		// Add the title to the link's own opening tag only: the link text holds the post title as markup.
+		$anchor = '<a href="';
+		$pos    = strpos( $output, $anchor );
+		if ( false !== $pos ) {
+			/** @psalm-suppress PossiblyInvalidPropertyFetch */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
+			$output = substr_replace( $output, '<a title="' . esc_attr( $post->post_title ) . '" href="', $pos, strlen( $anchor ) );
+		}
 	}
 	return $output;
 }

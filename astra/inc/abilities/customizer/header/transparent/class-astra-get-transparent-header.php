@@ -46,6 +46,12 @@ class Astra_Get_Transparent_Header extends Astra_Abstract_Ability {
 				'logo'              => array(
 					'type'        => 'object',
 					'description' => 'Logo configuration for transparent header.',
+					'properties'  => array(
+						'logo_width' => array(
+							'type'        => 'object',
+							'description' => 'Logo width per device.',
+						),
+					),
 				),
 				'border'            => array(
 					'type'        => 'object',
@@ -58,6 +64,66 @@ class Astra_Get_Transparent_Header extends Astra_Abstract_Ability {
 				'colors'            => array(
 					'type'        => 'object',
 					'description' => 'All color settings for transparent header.',
+					'properties'  => array(
+						'header_bg'                => array(
+							'type'        => 'object',
+							'description' => 'Header background colors per row.',
+							'properties'  => array(
+								'above'   => array(
+									'type'        => 'object',
+									'description' => 'Above header background color per device.',
+								),
+								'primary' => array(
+									'type'        => 'object',
+									'description' => 'Primary header background color per device.',
+								),
+								'below'   => array(
+									'type'        => 'object',
+									'description' => 'Below header background color per device.',
+								),
+							),
+						),
+						'site_title'               => array(
+							'type'        => 'object',
+							'description' => 'Site title color per device.',
+						),
+						'site_title_hover'         => array(
+							'type'        => 'object',
+							'description' => 'Site title hover color per device.',
+						),
+						'menu_color'               => array(
+							'type'        => 'object',
+							'description' => 'Menu color per device.',
+						),
+						'menu_bg_color'            => array(
+							'type'        => 'object',
+							'description' => 'Menu background color per device.',
+						),
+						'menu_hover_color'         => array(
+							'type'        => 'object',
+							'description' => 'Menu hover color per device.',
+						),
+						'submenu_color'            => array(
+							'type'        => 'object',
+							'description' => 'Submenu color per device.',
+						),
+						'submenu_bg_color'         => array(
+							'type'        => 'object',
+							'description' => 'Submenu background color per device.',
+						),
+						'submenu_hover_color'      => array(
+							'type'        => 'object',
+							'description' => 'Submenu hover color per device.',
+						),
+						'content_link_color'       => array(
+							'type'        => 'object',
+							'description' => 'Content link color per device.',
+						),
+						'content_link_hover_color' => array(
+							'type'        => 'object',
+							'description' => 'Content link hover color per device.',
+						),
+					),
 				),
 				'available_devices' => array(
 					'type'        => 'object',

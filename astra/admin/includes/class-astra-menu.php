@@ -444,9 +444,88 @@ class Astra_Menu {
 			'show_learn_tab'            => Astra_API_Init::get_admin_settings_option( 'show_learn_tab', true ),
 			'show_ai_assistant'         => Astra_API_Init::get_admin_settings_option( 'show_ai_assistant', true ),
 			'has_floating_assistant'    => defined( 'ZIPAI_MCP_VERSION' ),
+			'zip_ai_redesign'           => self::get_zip_ai_redesign(),
 		);
 
 		$this->settings_app_scripts( apply_filters( 'astra_react_admin_localize', $localize ) );
+	}
+
+	/**
+	 * Zip AI "rebuild this website" link parts for the dashboard nudge, or an empty array when it is hidden.
+	 *
+	 * @return array
+	 * @since 4.14.6
+	 */
+	public static function get_zip_ai_redesign() {
+		// Hidden in the WooCommerce Marketplace build, on white-labelled sites and when upgrade notices are off.
+		/** @psalm-suppress TypeDoesNotContainType */ // phpcs:ignore Generic.Commenting.DocComment.MissingShort
+		if ( ! ASTRA_THEME_ORG_VERSION || astra_is_white_labelled() || ! astra_get_option( 'ast-disable-upgrade-notices', true ) ) {
+			return array();
+		}
+
+		$show = self::is_site_public() && ! defined( 'ELEMENTOR_VERSION' );
+
+		/**
+		 * Filters whether the "Give your website a fresh look with AI" notice shows on the Astra dashboard.
+		 *
+		 * @param bool $show True on public block editor sites.
+		 * @since 4.14.6
+		 */
+		if ( ! apply_filters( 'astra_show_zip_ai_redesign_notice', $show ) ) {
+			return array();
+		}
+
+		// The dashboard base64-encodes the prompt and adds it as the prompt query arg.
+		return array(
+			'url'    => add_query_arg(
+				array(
+					'utm_source'   => 'astra',
+					'utm_medium'   => 'dashboard-notice',
+					'utm_campaign' => 'redesign-with-ai',
+					'utm_content'  => defined( 'ASTRA_EXT_VER' ) ? 'welcome-pro' : 'welcome-free',
+				),
+				'https://app.zipwp.com/create-zip-ai-site'
+			),
+			'prompt' => sprintf(
+				'Rebuild this website from scratch: %s. Understand the brand and business, then use your full creative freedom to reimagine its design, layout, content, and experience. Fix weaknesses, challenge conventions, and create a distinctive, premium, award-winning website that makes the original look outdated. Don\'t just replicate. Create a masterpiece.',
+				home_url()
+			),
+		);
+	}
+
+	/**
+	 * Whether Zip AI can reach the site: not a local environment, HTTPS, a public domain and search engines allowed.
+	 *
+	 * @return bool
+	 * @since 4.14.6
+	 */
+	public static function is_site_public() {
+		$home_url = home_url( '/' );
+		// Core helpers are WP 5.5+ and 5.7+; Astra still supports 5.3.
+		$is_https = function_exists( 'wp_is_home_url_using_https' ) ? wp_is_home_url_using_https() : 'https' === wp_parse_url( $home_url, PHP_URL_SCHEME );
+		// Staging and development sites are often public, so only a local environment is ruled out.
+		$is_local = function_exists( 'wp_get_environment_type' ) && 'local' === wp_get_environment_type();
+
+		// Privacy plugins can store values other than 0 and 1, so only an exact 1 counts as public.
+		if ( $is_local || ! $is_https || 1 !== (int) get_option( 'blog_public' ) ) {
+			return false;
+		}
+
+		// Environment type falls back to production when unset, so check the host too.
+		$host = strtolower( (string) wp_parse_url( $home_url, PHP_URL_HOST ) );
+
+		// Public IP addresses are skipped too: Zip AI needs a real domain.
+		if ( 'localhost' === $host || false === strpos( $host, '.' ) || filter_var( $host, FILTER_VALIDATE_IP ) ) {
+			return false;
+		}
+
+		foreach ( array( '.local', '.localhost', '.localdomain', '.test', '.example', '.invalid', '.internal', '.lan', '.home.arpa', '.ddev.site', '.lndo.site' ) as $suffix ) {
+			if ( substr( $host, -strlen( $suffix ) ) === $suffix ) {
+				return false;
+			}
+		}
+
+		return true;
 	}
 
 	/**

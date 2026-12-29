@@ -159,6 +159,13 @@ class Astra_Abilities_Init {
 			'customizer/header/class-astra-migrate-header-components',
 			'customizer/header/builder/class-astra-list-header-builder-settings',
 
+			// Header & Footer Builder content abilities (shared helper and base classes first).
+			'customizer/builder/class-astra-builder-content-helper',
+			'customizer/builder/class-astra-get-builder-content-ability',
+			'customizer/builder/class-astra-update-builder-content-ability',
+			'customizer/header/class-astra-get-header-builder-content',
+			'customizer/header/class-astra-update-header-builder-content',
+
 			// Transparent Header abilities.
 			'customizer/header/transparent/class-astra-get-transparent-header',
 			'customizer/header/transparent/class-astra-update-transparent-header',
@@ -168,6 +175,8 @@ class Astra_Abilities_Init {
 			'customizer/footer/class-astra-get-footer-builder-design',
 			'customizer/footer/class-astra-update-footer-builder',
 			'customizer/footer/class-astra-update-footer-builder-design',
+			'customizer/footer/class-astra-get-footer-builder-content',
+			'customizer/footer/class-astra-update-footer-builder-content',
 
 			// Blogs / Post Types abilities.
 			'customizer/posttypes/blog/class-astra-get-blog-archive',
@@ -188,6 +197,13 @@ class Astra_Abilities_Init {
 			// Post Meta abilities.
 			'admin/postmeta/class-astra-get-postmeta',
 			'admin/postmeta/class-astra-update-postmeta',
+
+			// Navigation menu abilities (shared helper first).
+			'admin/menus/class-astra-menus-helper',
+			'admin/menus/class-astra-list-menus',
+			'admin/menus/class-astra-create-menu',
+			'admin/menus/class-astra-update-menu-items',
+			'admin/menus/class-astra-update-menu-locations',
 
 			// Sidebar abilities.
 			'customizer/general/sidebar/class-astra-get-sidebar',

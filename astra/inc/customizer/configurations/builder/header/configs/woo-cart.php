@@ -126,7 +126,7 @@ function astra_header_woo_cart_configuration( $configurations = array() ) {
 			'section'  => $_section,
 			'priority' => $astra_hfb_enabled ? 50 : 3.5,
 			'context'  => Astra_Builder_Helper::$general_tab,
-			'help'     => '<p>' . __( 'Note: The Cart Label on the header will be displayed by using shortcodes. Type any custom string in it or click on the plus icon above to add your desired shortcode.', 'astra' ) . '</p>',
+			'help'     => __( 'Note: The Cart Label on the header will be displayed by using shortcodes. Type any custom string in it or click on the plus icon above to add your desired shortcode.', 'astra' ),
 		),
 
 		/**

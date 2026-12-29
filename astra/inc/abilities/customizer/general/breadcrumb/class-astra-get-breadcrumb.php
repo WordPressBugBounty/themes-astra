@@ -79,10 +79,42 @@ class Astra_Get_Breadcrumb extends Astra_Abstract_Ability {
 				'typography'           => array(
 					'type'        => 'object',
 					'description' => 'Typography settings.',
+					'properties'  => array(
+						'font_size'   => array(
+							'type'        => 'object',
+							'description' => 'Font size per device.',
+						),
+						'font_extras' => array(
+							'type'        => 'object',
+							'description' => 'Line height, letter spacing and text style values.',
+						),
+					),
 				),
 				'colors'               => array(
 					'type'        => 'object',
 					'description' => 'Color settings.',
+					'properties'  => array(
+						'background'  => array(
+							'type'        => 'object',
+							'description' => 'Background color per device.',
+						),
+						'text'        => array(
+							'type'        => 'object',
+							'description' => 'Text color per device.',
+						),
+						'separator'   => array(
+							'type'        => 'object',
+							'description' => 'Separator color per device.',
+						),
+						'link_normal' => array(
+							'type'        => 'object',
+							'description' => 'Link color per device.',
+						),
+						'link_hover'  => array(
+							'type'        => 'object',
+							'description' => 'Link hover color per device.',
+						),
+					),
 				),
 				'spacing'              => array(
 					'type'        => 'object',

@@ -65,7 +65,6 @@
         'undefined' === typeof this.params.panel
       ) {
         _panelAttachEvents.call( this );
-
         return;
       }
 
@@ -75,6 +74,11 @@
 
       panel.expanded.bind( function( expanded ) {
         var parent = api.panel( panel.params.panel );
+
+        // params.panel can name a panel that was never registered.
+        if ( ! parent ) {
+          return;
+        }
 
         if ( expanded ) {
           parent.contentContainer.addClass( 'current-panel-parent' );
@@ -93,7 +97,14 @@
           event.preventDefault(); // Keep this AFTER the key filter above
 
           if ( panel.expanded() ) {
-            api.panel( panel.params.panel ).expand();
+            var parent = api.panel( panel.params.panel );
+
+            // Without a registered parent there is nothing to go back to, so close the panel as core does.
+            if ( parent ) {
+              parent.expand();
+            } else {
+              panel.collapse();
+            }
           }
         });
     },
@@ -103,7 +114,6 @@
         'undefined' === typeof this.params.panel
       ) {
         _panelEmbed.call( this );
-
         return;
       }
 
@@ -150,6 +160,69 @@
     }
   });
 
+
+  // Cache Section.controls(). Core's Container._children() rescans every registered control
+  // and sorts the result, and reflowPaneContents() reads it several times per pass: once per
+  // section when sorting controls, then again through the panel and section active re-triggers.
+  const _sectionControls = wp.customize.Section.prototype.controls;
+
+  // A Map rather than an object literal: a section id colliding with an Object.prototype
+  // member (`__proto__`, `constructor`, `toString`) would otherwise match an inherited
+  // value and throw straight out of controls().
+  const _controlsCache = new Map();
+
+  const _invalidateControlsCache = function() {
+    _controlsCache.clear();
+  };
+
+  wp.customize.Section.prototype.controls = function() {
+    if ( ! _controlsCache.has( this.id ) ) {
+      _controlsCache.set( this.id, _sectionControls.call( this ) );
+    }
+
+    // Hand back a copy: callers sort and splice what they get, and core's own _children()
+    // returns a fresh array every time.
+    return _controlsCache.get( this.id ).slice();
+  };
+
+  // _children() reads control.section() and sorts on control.priority(), so changing either
+  // invalidates the cache exactly as much as adding or removing a control does. Watching the
+  // values themselves covers every writer, including code that reassigns section() directly.
+  const _watchControl = function( control, bind ) {
+    const method = bind ? 'bind' : 'unbind';
+
+    if ( control && control.section && control.section[ method ] ) {
+      control.section[ method ]( _invalidateControlsCache );
+    }
+
+    if ( control && control.priority && control.priority[ method ] ) {
+      control.priority[ method ]( _invalidateControlsCache );
+    }
+  };
+
+  wp.customize.bind( 'ready', function() {
+    // Sections are constructed before any control is registered, and Container.initialize
+    // calls active.set() -> isContextuallyActive() -> controls(), so every section has already
+    // cached an empty array by now. Drop that before core's reflow on this same event reads it.
+    _invalidateControlsCache();
+
+    wp.customize.control.each( function( control ) {
+      _watchControl( control, true );
+    } );
+
+    wp.customize.control.bind( 'add', function( control ) {
+      _invalidateControlsCache();
+      _watchControl( control, true );
+    } );
+
+    wp.customize.control.bind( 'remove', function( control ) {
+      _invalidateControlsCache();
+      _watchControl( control, false );
+    } );
+
+    wp.customize.control.bind( 'change', _invalidateControlsCache );
+  } );
+
   // Extend Section
   var _sectionEmbed = wp.customize.Section.prototype.embed;
   var _sectionIsContextuallyActive = wp.customize.Section.prototype.isContextuallyActive;
@@ -162,7 +235,6 @@
         'undefined' === typeof this.params.section
       ) {
         _sectionAttachEvents.call( this );
-
         return;
       }
 
@@ -172,6 +244,12 @@
 
       section.expanded.bind( function( expanded ) {
         var parent = api.section( section.params.section );
+
+        // params.section can name a section that was never registered, and reading
+        // contentContainer off undefined breaks the whole expand handler.
+        if ( ! parent ) {
+          return;
+        }
 
         if ( expanded ) {
           parent.contentContainer.addClass( 'current-section-parent' );
@@ -190,7 +268,14 @@
           event.preventDefault(); // Keep this AFTER the key filter above
 
           if ( section.expanded() ) {
-            api.section( section.params.section ).expand();
+            var parent = api.section( section.params.section );
+
+            // Without a registered parent there is nothing to go back to, so close the section as core does.
+            if ( parent ) {
+              parent.expand();
+            } else {
+              section.collapse();
+            }
           }
         });
     },
@@ -200,7 +285,6 @@
         'undefined' === typeof this.params.section
       ) {
         _sectionEmbed.call( this );
-
         return;
       }
 
@@ -219,7 +303,10 @@
       }
 
       var section = this;
-      var children = this._children( 'section', 'control' );
+
+      // controls() rather than _children() so this path shares the memo; it already hands
+      // back a copy, which is what lets the child sections below be pushed onto it.
+      var children = this.controls();
 
       api.section.each( function( child ) {
         if ( ! child.params.section ) {
@@ -229,7 +316,6 @@
         if ( child.params.section !== section.id ) {
           return;
         }
-
         children.push( child );
       });
 

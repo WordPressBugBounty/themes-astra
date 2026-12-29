@@ -27,7 +27,7 @@ class Astra_Migrate_Header_Components extends Astra_Abstract_Ability {
 		$this->id          = 'astra/update-header-component';
 		$this->category    = 'astra';
 		$this->label       = __( 'Migrate Astra Header Component IDs', 'astra' );
-		$this->description = __( 'Scans and fixes incorrect header builder component IDs. Automatically converts variations like menu_secondary to menu-2, social_1 to social-icons-1, etc. Use this when header components are not showing in customizer/frontend due to incorrect IDs.', 'astra' );
+		$this->description = __( 'Only repairs incorrect header builder component IDs, for example menu_secondary to menu-2 or button_1 to button-1. Does not edit component settings like button text, links or HTML; use astra/update-header-builder-content for that. Use this when header components are not showing in the customizer or on the frontend because of incorrect IDs.', 'astra' );
 
 		$this->meta = array(
 			'tool_type'   => 'write',
@@ -59,14 +59,15 @@ class Astra_Migrate_Header_Components extends Astra_Abstract_Ability {
 	 */
 	public function get_input_schema() {
 		return array(
-			'type'       => 'object',
-			'properties' => array(
+			'type'                 => 'object',
+			'properties'           => array(
 				'dry_run' => array(
 					'type'        => 'boolean',
 					'description' => 'If true, shows what would be changed without actually updating. Default: false',
 					'default'     => false,
 				),
 			),
+			'additionalProperties' => false,
 		);
 	}
 

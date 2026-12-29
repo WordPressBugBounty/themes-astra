@@ -37,7 +37,7 @@ class Astra_Update_Header_Builder extends Astra_Abstract_Ability {
 				),
 				'usage_hints'  => array(
 					'CRITICAL_WORKFLOW'   => 'ALWAYS call astra/get-header-builder FIRST before updating. This tool returns available_components (exact IDs to use) and current layout. SMART APPEND: When adding a single new component to a zone, it automatically appends to existing components. When sending multiple components or removing, it replaces. Only specify zones you are changing.',
-					'component_ids'       => 'EXACT component IDs (case-sensitive, use exactly as shown): logo, menu-1, menu-2, mobile-menu, mobile-trigger, button-1, button-2, button-3, html-1, html-2, html-3, widget-1, widget-2, widget-3, social-icons-1 (NOT social-1!), social-icons-2, search, woo-cart, edd-cart, account, language-switcher. NEVER use "social-1" or "primary-menu" - use "social-icons-1" and "menu-1".',
+					'component_ids'       => 'Use only the IDs in available_components from astra/get-header-builder: that is the exact list for this site (case-sensitive). Examples, which this site may not all have: logo, menu-1, mobile-menu, mobile-trigger, button-1, html-1, widget-1, social-icons-1 (NOT social-1!), search, woo-cart, edd-cart, account and, with Astra Pro, divider-1, language-switcher, color-switcher, accessibility. NEVER use "social-1" or "primary-menu" - use "social-icons-1" and "menu-1".',
 					'desktop_structure'   => 'Desktop has 4 sections: popup (off-canvas), above (top row), primary (main row), below (bottom row). Each visible row has 5 zones: section_left, section_left_center, section_center, section_right_center, section_right. Popup has popup_content zone. Zone names: above_left, above_left_center, above_center, above_right_center, above_right, primary_left, primary_left_center, primary_center, primary_right_center, primary_right, below_left, below_left_center, below_center, below_right_center, below_right, popup_content.',
 					'mobile_structure'    => 'Mobile has 4 sections: popup (drawer menu), above, primary, below. Each visible row has 3 zones: section_left, section_center, section_right. Popup has popup_content. Zone names: above_left, above_center, above_right, primary_left, primary_center, primary_right, below_left, below_center, below_right, popup_content. Typical mobile: logo in primary_left, mobile-trigger in primary_right, mobile-menu in popup_content.',
 					'moving_components'   => 'To MOVE a component: Send the single component ID to the new zone (auto-removes from old location). Example: To move menu-1 to above_center: {"desktop": {"above": {"above_center": ["menu-1"]}}}. The component is automatically added to the new zone while preserving other existing components in that zone.',
@@ -533,7 +533,7 @@ class Astra_Update_Header_Builder extends Astra_Abstract_Ability {
 			return $id_mapping[ $component_id ];
 		}
 
-		return $component_id;
+		return Astra_Abilities_Helper::hyphenate_component_id( 'header', $component_id );
 	}
 
 	/**
@@ -711,28 +711,31 @@ class Astra_Update_Header_Builder extends Astra_Abstract_Ability {
 	 * @return string Component name.
 	 */
 	private function get_component_name( $component_id ) {
-		$names = array(
-			'logo'              => 'Logo',
-			'menu-1'            => 'Primary Menu',
-			'menu-2'            => 'Secondary Menu',
-			'button-1'          => 'Button 1',
-			'button-2'          => 'Button 2',
-			'button-3'          => 'Button 3',
-			'html-1'            => 'HTML 1',
-			'html-2'            => 'HTML 2',
-			'html-3'            => 'HTML 3',
-			'widget-1'          => 'Widget 1',
-			'widget-2'          => 'Widget 2',
-			'widget-3'          => 'Widget 3',
-			'social-icons-1'    => 'Social Icons',
-			'social-icons-2'    => 'Social Icons 2',
-			'search'            => 'Search',
-			'mobile-menu'       => 'Mobile Menu',
-			'mobile-trigger'    => 'Mobile Trigger',
-			'woo-cart'          => 'WooCommerce Cart',
-			'edd-cart'          => 'EDD Cart',
-			'account'           => 'Account',
-			'language-switcher' => 'Language Switcher',
+		$names = Astra_Abilities_Helper::get_builder_components(
+			'header',
+			array(
+				'logo'              => 'Logo',
+				'menu-1'            => 'Primary Menu',
+				'menu-2'            => 'Secondary Menu',
+				'button-1'          => 'Button 1',
+				'button-2'          => 'Button 2',
+				'button-3'          => 'Button 3',
+				'html-1'            => 'HTML 1',
+				'html-2'            => 'HTML 2',
+				'html-3'            => 'HTML 3',
+				'widget-1'          => 'Widget 1',
+				'widget-2'          => 'Widget 2',
+				'widget-3'          => 'Widget 3',
+				'social-icons-1'    => 'Social Icons',
+				'social-icons-2'    => 'Social Icons 2',
+				'search'            => 'Search',
+				'mobile-menu'       => 'Mobile Menu',
+				'mobile-trigger'    => 'Mobile Trigger',
+				'woo-cart'          => 'WooCommerce Cart',
+				'edd-cart'          => 'EDD Cart',
+				'account'           => 'Account',
+				'language-switcher' => 'Language Switcher',
+			)
 		);
 
 		return isset( $names[ $component_id ] ) ? $names[ $component_id ] : $component_id;

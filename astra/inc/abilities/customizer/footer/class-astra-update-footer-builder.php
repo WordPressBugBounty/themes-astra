@@ -35,7 +35,7 @@ class Astra_Update_Footer_Builder extends Astra_Abstract_Ability {
 				),
 				'usage_hints'  => array(
 					'SMART_MERGE_WORKFLOW' => 'Uses SMART MERGING that auto-detects operation type. Call astra/get-footer-builder FIRST to see current layout. ADD operations (new components) append to existing. REMOVE operations (subset of current) keep only specified. CLEAR operations (empty array) remove all. NO need to manually reconstruct arrays for simple add/remove.',
-					'component_ids'        => 'EXACT footer component IDs (case-sensitive, use exactly as shown): copyright, menu, widget-1, widget-2, widget-3, widget-4, social-icons-1 (NOT social-1!), social-icons-2, html-1, html-2, html-3, button-1, button-2. NEVER use shortened versions - use exact IDs from available_components.',
+					'component_ids'        => 'Use only the IDs in available_components from astra/get-footer-builder: that is the exact list for this site (case-sensitive). Examples, which this site may not all have: copyright, menu, widget-1, social-icons-1 (NOT social-1!), html-1 and, with Astra Pro, button-1, divider-1, language-switcher. NEVER use shortened versions.',
 					'desktop_structure'    => 'Desktop has 3 sections: above (top), primary (main), below (bottom). Each section has 5 columns numbered 1-5. Column names: above_1, above_2, above_3, above_4, above_5, primary_1, primary_2, primary_3, primary_4, primary_5, below_1, below_2, below_3, below_4, below_5. The number of active columns is controlled by section_footer_columns parameters.',
 					'mobile_structure'     => 'Mobile has 3 sections: above, primary, below. Each section has 2 columns. Column names: above_1, above_2, primary_1, primary_2, below_1, below_2. Mobile layout is INDEPENDENT from desktop - components must be explicitly placed for mobile.',
 					'column_visibility'    => 'Active columns determined by: above_footer_columns (1-5), primary_footer_columns (1-5), below_footer_columns (1-5). Example: If primary_footer_columns=3, only primary_1, primary_2, primary_3 display on desktop. primary_4 and primary_5 are hidden. Set column count based on how many components you want to display horizontally.',
@@ -591,7 +591,7 @@ class Astra_Update_Footer_Builder extends Astra_Abstract_Ability {
 			return $id_mapping[ $component_id ];
 		}
 
-		return $component_id;
+		return Astra_Abilities_Helper::hyphenate_component_id( 'footer', $component_id );
 	}
 
 	/**
@@ -813,20 +813,23 @@ class Astra_Update_Footer_Builder extends Astra_Abstract_Ability {
 	 * @return string Component name.
 	 */
 	private function get_component_name( $component_id ) {
-		$names = array(
-			'copyright'      => 'Copyright',
-			'menu'           => 'Footer Menu',
-			'widget-1'       => 'Widget 1',
-			'widget-2'       => 'Widget 2',
-			'widget-3'       => 'Widget 3',
-			'widget-4'       => 'Widget 4',
-			'social-icons-1' => 'Social Icons 1',
-			'social-icons-2' => 'Social Icons 2',
-			'html-1'         => 'HTML 1',
-			'html-2'         => 'HTML 2',
-			'html-3'         => 'HTML 3',
-			'button-1'       => 'Button 1',
-			'button-2'       => 'Button 2',
+		$names = Astra_Abilities_Helper::get_builder_components(
+			'footer',
+			array(
+				'copyright'      => 'Copyright',
+				'menu'           => 'Footer Menu',
+				'widget-1'       => 'Widget 1',
+				'widget-2'       => 'Widget 2',
+				'widget-3'       => 'Widget 3',
+				'widget-4'       => 'Widget 4',
+				'social-icons-1' => 'Social Icons 1',
+				'social-icons-2' => 'Social Icons 2',
+				'html-1'         => 'HTML 1',
+				'html-2'         => 'HTML 2',
+				'html-3'         => 'HTML 3',
+				'button-1'       => 'Button 1',
+				'button-2'       => 'Button 2',
+			)
 		);
 
 		return isset( $names[ $component_id ] ) ? $names[ $component_id ] : $component_id;

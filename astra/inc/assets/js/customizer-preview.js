@@ -107,8 +107,8 @@
 								if ( reference ) {
 									switch (itemId) {
 										case 'astra-color-palettes':
-											defaultTarget.wp.customize.control( itemId ).container.find( '.components-button.astra-color-icon-indicate.open').click(); // Close all other opened pickers first.
-											defaultTarget.wp.customize.control( itemId ).container.find( '.' + reference + ' .components-button.astra-color-icon-indicate').click();
+											defaultTarget.wp.customize.control( itemId ).container.find( '.components-button.astra-color-icon-indicate.open').trigger( 'click' ); // Close all other opened pickers first.
+											defaultTarget.wp.customize.control( itemId ).container.find( '.' + reference + ' .components-button.astra-color-icon-indicate').trigger( 'click' );
 										break;
 
 										case 'astra-settings[ast-headings-font-settings]':
@@ -119,8 +119,8 @@
 										case 'astra-settings[ast-heading-h4-typo]':
 										case 'astra-settings[ast-heading-h5-typo]':
 										case 'astra-settings[ast-heading-h6-typo]':
-											defaultTarget.wp.customize.control( itemId ).container.find( '.ast-adv-toggle-icon.open').click(); // Close all other opened settings group first.
-											defaultTarget.wp.customize.control( itemId ).container.find( '.' + reference + ' .ast-adv-toggle-icon').click();
+											defaultTarget.wp.customize.control( itemId ).container.find( '.ast-adv-toggle-icon.open').trigger( 'click' ); // Close all other opened settings group first.
+											defaultTarget.wp.customize.control( itemId ).container.find( '.' + reference + ' .ast-adv-toggle-icon').trigger( 'click' );
 										break;
 
 										default:

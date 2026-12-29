@@ -115,6 +115,21 @@ class Astra_WebFont_Loader {
 	const CLEANUP_FREQUENCY = 'monthly';
 
 	/**
+	 * Transient that pauses new download attempts after a failed one.
+	 *
+	 * @since 4.14.6
+	 */
+	const RETRY_TRANSIENT = 'astra_local_fonts_retry_later';
+
+	/**
+	 * Whether the cleanup hooks are attached.
+	 *
+	 * @since 4.14.6
+	 * @var bool
+	 */
+	private static $hooked = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * Get a new instance of the object for a new URL.
@@ -125,15 +140,20 @@ class Astra_WebFont_Loader {
 	public function __construct( $url = '' ) {
 		$this->remote_url = $url;
 
-		// Add a cleanup routine.
-		$this->schedule_cleanup();
-		add_action( 'astra_delete_fonts_folder', array( $this, 'astra_delete_fonts_folder' ) );
+		// The first instance attaches the cleanup hooks, so they run once however many loaders are created.
+		if ( ! self::$hooked ) {
+			self::$hooked = true;
+			add_filter( 'cron_schedules', array( $this, 'add_cleanup_schedule' ) ); // phpcs:ignore WordPress.WP.CronInterval.ChangeDetected -- Monthly interval, well above the 15 minute minimum.
+			add_action( 'astra_delete_fonts_folder', array( $this, 'scheduled_cleanup' ) );
+			add_action( 'init', array( $this, 'schedule_cleanup' ) );
+			add_action( 'switch_theme', array( $this, 'clear_scheduled_cleanup' ) );
+		}
 	}
 
 	/**
 	 * Get the local URL which contains the styles.
 	 *
-	 * Fallback to the remote URL if we were unable to write the file locally.
+	 * Falls back to the remote URL, without caching it, if the fonts could not be downloaded.
 	 *
 	 * @since 3.6.0
 	 * @return string
@@ -149,9 +169,25 @@ class Astra_WebFont_Loader {
 			}
 		}
 
-		$astra_font_url = file_exists( $this->get_local_stylesheet_path() ) ? $this->get_local_stylesheet_url() : $this->remote_url;
+		$local_path = $this->get_local_stylesheet_path();
 
-		// If the local file exists, return its URL, with a fallback to the remote URL.
+		// Without a local file, use the remote URL for now and try again later instead of caching the failure.
+		if ( ! file_exists( $local_path ) ) {
+			set_transient( self::RETRY_TRANSIENT, 1, HOUR_IN_SECONDS );
+			return $this->remote_url;
+		}
+
+		// An empty file is a placeholder left by an interrupted download: remove it so the next page load starts again.
+		if ( 0 === filesize( $local_path ) ) {
+			$filesystem = $this->get_filesystem();
+			if ( $filesystem ) {
+				$filesystem->delete( $local_path );
+			}
+			return $this->remote_url;
+		}
+
+		$astra_font_url = $this->get_local_stylesheet_url();
+
 		astra_update_option( 'astra_font_url', wp_json_encode( $astra_font_url ) );
 
 		return $astra_font_url;
@@ -188,14 +224,27 @@ class Astra_WebFont_Loader {
 			return $local_stylesheet_contents;
 		}
 
+		// Writing the stylesheet above already tried to build it and failed.
+		if ( '' === $this->css ) {
+			return '';
+		}
+
 		// Get the remote URL contents.
 		$this->remote_styles = $this->get_remote_url_contents();
 
 		// Get an array of locally-hosted files.
-		$files = $this->get_local_files_from_css();
-	
-		$convert_to_url = apply_filters( 'astra_convert_fonts_to_url', true ); 
-	
+		$remote_files = $this->get_remote_files_from_css();
+		$files        = '' === $this->remote_styles ? array() : $this->get_local_files_from_css();
+
+		if ( ! $this->has_all_font_files( $remote_files, $files ) ) {
+			// Nothing usable was downloaded: leave no stylesheet behind and pause further attempts.
+			$this->css = '';
+			set_transient( self::RETRY_TRANSIENT, 1, HOUR_IN_SECONDS );
+			return '';
+		}
+
+		$convert_to_url = apply_filters( 'astra_convert_fonts_to_url', true );
+
 		foreach ( $files as $remote => $local ) {
 			if ( $convert_to_url ) {
 				$url = str_replace(
@@ -206,7 +255,7 @@ class Astra_WebFont_Loader {
 			} else {
 				$url = $local;
 			}
-	
+
 			$files[ $remote ] = apply_filters( 'astra_webfont_loader_file_url', $url, $remote, $local );
 		}
 
@@ -222,10 +271,35 @@ class Astra_WebFont_Loader {
 	}
 
 	/**
+	 * Whether the stylesheet names font files and every one of them is on disk.
+	 *
+	 * @since 4.14.6
+	 * @param array $remote_files Font file URLs per font family, from the remote stylesheet.
+	 * @param array $local_files  Local path per font file URL.
+	 * @return bool
+	 */
+	protected function has_all_font_files( $remote_files, $local_files ) {
+		// A response without font files, such as an error page, is not a font stylesheet.
+		if ( ! array_filter( $remote_files ) ) {
+			return false;
+		}
+
+		foreach ( $remote_files as $font_files ) {
+			foreach ( $font_files as $font_file ) {
+				if ( empty( $local_files[ $font_file ] ) || ! file_exists( $local_files[ $font_file ] ) ) {
+					return false;
+				}
+			}
+		}
+
+		return true;
+	}
+
+	/**
 	 * Get local stylesheet contents.
 	 *
 	 * @since 3.6.0
-	 * @return string|false Returns the remote URL contents.
+	 * @return string|false Returns the local stylesheet contents.
 	 */
 	public function get_local_stylesheet_contents() {
 		$local_path = $this->get_local_stylesheet_path();
@@ -239,9 +313,8 @@ class Astra_WebFont_Loader {
 			}
 		}
 
-		ob_start();
-		include $local_path; // PHPCS:ignore WPThemeReview.CoreFunctionality.FileInclude.FileIncludeFound
-		return ob_get_clean();
+		// Read as text: the content comes from a remote server and must never run as PHP.
+		return file_exists( $local_path ) ? file_get_contents( $local_path ) : false; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local file.
 	}
 
 	/**
@@ -326,8 +399,8 @@ class Astra_WebFont_Loader {
 				// Check if the file already exists.
 				if ( file_exists( $font_path ) ) {
 
-					// Skip if already cached.
-					if ( isset( $stored[ $url ] ) ) {
+					// Skip if already cached. A path recorded on another server, as after a site move, is replaced.
+					if ( isset( $stored[ $url ] ) && $stored[ $url ] === $font_path ) {
 						continue;
 					}
 
@@ -387,6 +460,11 @@ class Astra_WebFont_Loader {
 		// Make sure variables are set.
 		// Get the remote URL contents.
 		$styles = $this->get_styles();
+
+		// Nothing was downloaded, so there is nothing to preload or to remember.
+		if ( ! $styles ) {
+			return;
+		}
 
 		// Get an array of locally-hosted files.
 		$local_font = array();
@@ -511,8 +589,15 @@ class Astra_WebFont_Loader {
 			$this->get_styles();
 		}
 
-		// Put the contents in the file. Return false if that fails.
+		// An empty stylesheet would be served as if the fonts had been downloaded.
+		if ( ! $this->css ) {
+			$filesystem->delete( $file_path );
+			return false;
+		}
+
+		// Put the contents in the file. Return false if that fails, leaving no empty file behind.
 		if ( ! $filesystem->put_contents( $file_path, $this->css ) ) {
+			$filesystem->delete( $file_path );
 			return false;
 		}
 
@@ -702,11 +787,70 @@ class Astra_WebFont_Loader {
 	 * @return void
 	 */
 	public function schedule_cleanup() {
+		if ( ! $this->is_self_hosted() ) {
+			return;
+		}
+
 		if ( ! is_multisite() || ( is_multisite() && is_main_site() ) ) {
 			if ( ! wp_next_scheduled( 'astra_delete_fonts_folder' ) && ! wp_installing() ) {
-				wp_schedule_event( time(), self::CLEANUP_FREQUENCY, 'astra_delete_fonts_folder' );  // phpcs:ignore WPThemeReview.PluginTerritory.ForbiddenFunctions.cron_functionality_wp_schedule_event
+				// The first cleanup is due a month from now, so scheduling it does not flush the fonts at once.
+				wp_schedule_event( time() + MONTH_IN_SECONDS, self::CLEANUP_FREQUENCY, 'astra_delete_fonts_folder' );  // phpcs:ignore WPThemeReview.PluginTerritory.ForbiddenFunctions.cron_functionality_wp_schedule_event
 			}
 		}
+	}
+
+	/**
+	 * Register the monthly schedule used by the cleanup, unless one already exists.
+	 *
+	 * @param array<string, array<string, mixed>> $schedules Cron schedules.
+	 * @return array<string, array<string, mixed>> Cron schedules.
+	 * @since 4.14.6
+	 */
+	public function add_cleanup_schedule( $schedules ) {
+		if ( is_array( $schedules ) && ! isset( $schedules[ self::CLEANUP_FREQUENCY ] ) ) {
+			$schedules[ self::CLEANUP_FREQUENCY ] = array(
+				'interval' => MONTH_IN_SECONDS,
+				'display'  => __( 'Once Monthly', 'astra' ),
+			);
+		}
+
+		return $schedules;
+	}
+
+	/**
+	 * Delete the fonts folder when the scheduled cleanup runs; the next page load downloads the fonts again.
+	 *
+	 * @since 4.14.6
+	 * @return void
+	 */
+	public function scheduled_cleanup() {
+		// This instance carries the hooks for the whole request, so the work is done by a fresh loader.
+		( new self() )->astra_delete_fonts_folder();
+
+		// Fonts are no longer loaded locally, so the cleanup is no longer needed.
+		if ( ! $this->is_self_hosted() ) {
+			$this->clear_scheduled_cleanup();
+		}
+	}
+
+	/**
+	 * Remove the scheduled cleanup.
+	 *
+	 * @since 4.14.6
+	 * @return void
+	 */
+	public function clear_scheduled_cleanup() {
+		wp_clear_scheduled_hook( 'astra_delete_fonts_folder' );
+	}
+
+	/**
+	 * Whether Google Fonts are loaded locally.
+	 *
+	 * @since 4.14.6
+	 * @return bool
+	 */
+	protected function is_self_hosted() {
+		return class_exists( 'Astra_API_Init' ) && (bool) Astra_API_Init::get_admin_settings_option( 'self_hosted_gfonts', false );
 	}
 
 	/**
@@ -721,6 +865,8 @@ class Astra_WebFont_Loader {
 		// Delete previously created supportive options.
 		astra_delete_option( 'astra_font_url' );
 		delete_site_option( 'astra_local_font_files' );
+		delete_transient( self::RETRY_TRANSIENT );
+
 		$filesystem = $this->get_filesystem();
 		if ( ! $filesystem ) {
 			return false;
@@ -771,3 +917,6 @@ class Astra_WebFont_Loader {
 function astra_webfont_loader_instance( $font_url = '' ) {
 	return new Astra_WebFont_Loader( $font_url );
 }
+
+// Created on every request so the cleanup hooks are also present in cron requests, which never load fonts.
+astra_webfont_loader_instance();

@@ -756,6 +756,11 @@ function astra_get_webfont_url( $url, $format = 'woff2' ) {
 		return json_decode( $astra_font_url );
 	}
 
+	// A recent download failed, so use the remote URL until the next attempt.
+	if ( get_transient( Astra_WebFont_Loader::RETRY_TRANSIENT ) ) {
+		return $url;
+	}
+
 	// Now create font URL if its not present.
 	$font = astra_webfont_loader_instance( $url );
 	$font->set_font_format( $format );
@@ -780,6 +785,11 @@ function astra_load_preload_local_fonts( $url, $format = 'woff2' ) {
 				echo '<link rel="preload" href="' . esc_url( $local_font ) . '" as="font" type="font/' . esc_attr( $font_format ) . '" crossorigin>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Preparing HTML link tag.
 			}
 		}
+		return;
+	}
+
+	// A recent download failed, so there is nothing local to preload yet.
+	if ( get_transient( Astra_WebFont_Loader::RETRY_TRANSIENT ) ) {
 		return;
 	}
 

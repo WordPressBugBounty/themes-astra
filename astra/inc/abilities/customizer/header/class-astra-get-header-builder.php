@@ -31,7 +31,7 @@ class Astra_Get_Header_Builder extends Astra_Abstract_Ability {
 			'constraints' => array(
 				'usage_hints' => array(
 					'return_structure'     => 'Returns desktop, mobile, mobile_popup, and available_components. Desktop/mobile contain nested objects: section > zone > array of component IDs. Example: desktop.primary.primary_left = ["logo"], desktop.primary.primary_right = ["menu-1", "search"]. Use this structure to understand current layout before making changes with update-header-builder.',
-					'available_components' => 'CRITICAL: This map contains exact component IDs you MUST use. Keys are component IDs (use these in updates), values are display names (for reference only). Example: "social-icons-1" is the ID (use this), "Social Icons 1" is the name (display only). NEVER use display names or shortened versions - always use exact ID keys. Common mistake: using "social-1" instead of "social-icons-1".',
+					'available_components' => 'CRITICAL: This map contains exact component IDs you MUST use. Keys are component IDs (use these in updates), values are display names (for reference only). Example: "social-icons-1" is the ID (use this), "Social Icons 1" is the name (display only). NEVER use display names or shortened versions - always use exact ID keys. Common mistake: using "social-1" instead of "social-icons-1". The map follows this site: its component counts (button-3 exists only with 3 or more buttons) and, with Astra Pro, components such as divider-1, color-switcher and accessibility.',
 					'desktop_layout'       => 'Desktop structure: { popup: { popup_content: [] }, above: { above_left: [], above_left_center: [], above_center: [], above_right_center: [], above_right: [] }, primary: { primary_left: [], primary_left_center: [], primary_center: [], primary_right_center: [], primary_right: [] }, below: { below_left: [], below_left_center: [], below_center: [], below_right_center: [], below_right: [] } }. Each array contains component IDs currently placed in that zone.',
 					'mobile_layout'        => 'Mobile structure: { popup: { popup_content: [] }, above: { above_left: [], above_center: [], above_right: [] }, primary: { primary_left: [], primary_center: [], primary_right: [] }, below: { below_left: [], below_center: [], below_right: [] } }. Mobile zones are independent of desktop - a component in desktop primary_right does NOT automatically appear in mobile.',
 					'finding_components'   => 'To find where a component is currently located: Search through desktop and mobile zone arrays. Example: If menu-1 is in desktop.primary.primary_right, that array will contain "menu-1". To move it, you must remove it from desktop.primary.primary_right (set to []) and add to new zone. Always check current location before moving.',
@@ -169,28 +169,32 @@ class Astra_Get_Header_Builder extends Astra_Abstract_Ability {
 		$mobile_items       = is_array( $mobile_items ) ? $this->array_merge_recursive_distinct( $default_mobile, $mobile_items ) : $default_mobile;
 		$mobile_popup_items = is_array( $mobile_popup_items ) ? $this->array_merge_recursive_distinct( $default_popup, $mobile_popup_items ) : $default_popup;
 
-		$available_components = array(
-			'logo'              => 'Logo',
-			'button-1'          => 'Button 1',
-			'button-2'          => 'Button 2',
-			'button-3'          => 'Button 3',
-			'html-1'            => 'HTML 1',
-			'html-2'            => 'HTML 2',
-			'html-3'            => 'HTML 3',
-			'menu-1'            => 'Primary Menu',
-			'menu-2'            => 'Secondary Menu',
-			'mobile-menu'       => 'Mobile Menu',
-			'mobile-trigger'    => 'Mobile Trigger',
-			'widget-1'          => 'Widget 1',
-			'widget-2'          => 'Widget 2',
-			'widget-3'          => 'Widget 3',
-			'social-icons-1'    => 'Social Icons 1',
-			'social-icons-2'    => 'Social Icons 2',
-			'search'            => 'Search',
-			'woo-cart'          => 'WooCommerce Cart',
-			'edd-cart'          => 'EDD Cart',
-			'account'           => 'Account',
-			'language-switcher' => 'Language Switcher',
+		// The hardcoded list is only a fallback for requests that run before init builds the item lists.
+		$available_components = Astra_Abilities_Helper::get_builder_components(
+			'header',
+			array(
+				'logo'              => 'Logo',
+				'button-1'          => 'Button 1',
+				'button-2'          => 'Button 2',
+				'button-3'          => 'Button 3',
+				'html-1'            => 'HTML 1',
+				'html-2'            => 'HTML 2',
+				'html-3'            => 'HTML 3',
+				'menu-1'            => 'Primary Menu',
+				'menu-2'            => 'Secondary Menu',
+				'mobile-menu'       => 'Mobile Menu',
+				'mobile-trigger'    => 'Mobile Trigger',
+				'widget-1'          => 'Widget 1',
+				'widget-2'          => 'Widget 2',
+				'widget-3'          => 'Widget 3',
+				'social-icons-1'    => 'Social Icons 1',
+				'social-icons-2'    => 'Social Icons 2',
+				'search'            => 'Search',
+				'woo-cart'          => 'WooCommerce Cart',
+				'edd-cart'          => 'EDD Cart',
+				'account'           => 'Account',
+				'language-switcher' => 'Language Switcher',
+			)
 		);
 
 		return Astra_Abilities_Response::success(

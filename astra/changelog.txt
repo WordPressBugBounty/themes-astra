@@ -1,5 +1,16 @@
 *** Astra Changelog ***
 
+2026-12-29 - version 4.14.6
+* New: Abilities - AI assistants can now read and edit header and footer builder content like copyright, HTML, button text and links, social links, menu assignments and account text.
+* New: Abilities - AI assistants can now create navigation menus, add, edit, nest and reorder menu items, and assign menus to header, footer and account menu locations.
+* Improvement: Abilities - Header and footer builder abilities now list the components your site has, including Astra Pro ones like dividers.
+* Fix: Customizer - Typography controls no longer pile up memory during long editing sessions, and a section whose parent section is missing now opens instead of staying unresponsive.
+* Fix: Performance - Locally hosted Google Fonts now update automatically every month; the scheduled update never ran, so outdated font files stayed on the server.
+* Fix: Abilities - wp astra abilities enable --readonly now turns edit abilities off, and turning off Enable Edit Abilities now turns off every edit ability.
+* Fix: Abilities - Reading settings no longer fails or causes a fatal error when an AI client sends no input or unexpected input.
+* Fix: Abilities - Empty settings and palette colors are now returned to AI clients in a consistent format.
+* Security: Single Post - Hardened the previous and next post navigation links. (Props - AndrewN / Patchstack)
+
 2026-12-16 - version 4.14.5
 * Fix: WooCommerce - Product videos added with the WooCommerce Product Gallery Videos feature now fit the product gallery instead of showing oversized and cropped.
 * Fix: WooCommerce - Quantity plus and minus buttons now work in WooCommerce Composite Products components after a product is deselected and selected again.

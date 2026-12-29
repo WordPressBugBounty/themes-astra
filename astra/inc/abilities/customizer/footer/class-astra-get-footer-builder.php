@@ -29,7 +29,7 @@ class Astra_Get_Footer_Builder extends Astra_Abstract_Ability {
 			'constraints' => array(
 				'usage_hints' => array(
 					'return_structure'     => 'Returns desktop, mobile, column counts (above/primary/below_footer_columns), layout widths (above/primary/below_footer_layout), and available_components. Desktop/mobile contain nested objects: section → column → array of component IDs. Example: desktop.primary.primary_1 = ["copyright"], desktop.primary.primary_2 = ["menu"].',
-					'available_components' => 'CRITICAL: This map contains exact component IDs you MUST use. Keys are component IDs (use these in updates), values are display names (for reference only). Example: "social-icons-1" is the ID (use this), "Social Icons 1" is the name (display only). NEVER use display names - always use exact ID keys. Common: copyright, menu, widget-1 through widget-4, social-icons-1, social-icons-2, html-1/2/3, button-1/2.',
+					'available_components' => 'CRITICAL: This map contains exact component IDs you MUST use. Keys are component IDs (use these in updates), values are display names (for reference only). Example: "social-icons-1" is the ID (use this), "Social Icons 1" is the name (display only). NEVER use display names - always use exact ID keys. Common: copyright, menu, widget-1, social-icons-1, html-1. The map follows this site: its component counts and, with Astra Pro, components such as button-1, divider-1 and language-switcher.',
 					'desktop_layout'       => 'Desktop structure: { above: { above_1: [], above_2: [], above_3: [], above_4: [], above_5: [] }, primary: { primary_1: [], primary_2: [], primary_3: [], primary_4: [], primary_5: [] }, below: { below_1: [], below_2: [], below_3: [], below_4: [], below_5: [] } }. Each array contains component IDs currently in that column. Empty arrays mean column is empty.',
 					'mobile_layout'        => 'Mobile structure: { above: { above_1: [], above_2: [] }, primary: { primary_1: [], primary_2: [] }, below: { below_1: [], below_2: [] } }. Mobile columns are independent of desktop - a component in desktop primary_1 does NOT automatically appear in mobile. Must explicitly configure both.',
 					'column_counts'        => 'above_footer_columns, primary_footer_columns, below_footer_columns show how many columns are ACTIVE in each section. Example: If primary_footer_columns=3, only columns primary_1, primary_2, primary_3 display on desktop. Columns primary_4 and primary_5 exist in data but are hidden. Mobile always uses 2 columns regardless.',
@@ -149,20 +149,24 @@ class Astra_Get_Footer_Builder extends Astra_Abstract_Ability {
 		$primary_footer_layout = astra_get_option( 'hb-footer-layout', 'full' );
 		$below_footer_layout   = astra_get_option( 'hbb-footer-layout', 'full' );
 
-		$available_components = array(
-			'copyright'      => 'Copyright',
-			'menu'           => 'Footer Menu',
-			'widget-1'       => 'Widget 1',
-			'widget-2'       => 'Widget 2',
-			'widget-3'       => 'Widget 3',
-			'widget-4'       => 'Widget 4',
-			'social-icons-1' => 'Social Icons 1',
-			'social-icons-2' => 'Social Icons 2',
-			'html-1'         => 'HTML 1',
-			'html-2'         => 'HTML 2',
-			'html-3'         => 'HTML 3',
-			'button-1'       => 'Button 1',
-			'button-2'       => 'Button 2',
+		// The hardcoded list is only a fallback for requests that run before init builds the item lists.
+		$available_components = Astra_Abilities_Helper::get_builder_components(
+			'footer',
+			array(
+				'copyright'      => 'Copyright',
+				'menu'           => 'Footer Menu',
+				'widget-1'       => 'Widget 1',
+				'widget-2'       => 'Widget 2',
+				'widget-3'       => 'Widget 3',
+				'widget-4'       => 'Widget 4',
+				'social-icons-1' => 'Social Icons 1',
+				'social-icons-2' => 'Social Icons 2',
+				'html-1'         => 'HTML 1',
+				'html-2'         => 'HTML 2',
+				'html-3'         => 'HTML 3',
+				'button-1'       => 'Button 1',
+				'button-2'       => 'Button 2',
+			)
 		);
 
 		return Astra_Abilities_Response::success(

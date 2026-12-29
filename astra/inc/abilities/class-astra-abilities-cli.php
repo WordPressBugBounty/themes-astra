@@ -23,13 +23,13 @@ class Astra_Abilities_CLI {
 	/**
 	 * Enable Astra abilities.
 	 *
-	 * Enables abilities and edit abilities by default. Use --readonly to keep
-	 * abilities in read-only mode, or --with-mcp to also bring up the MCP Server.
+	 * Enables abilities and edit abilities by default. Use --readonly to turn
+	 * edit abilities off, or --with-mcp to also bring up the MCP Server.
 	 *
 	 * ## OPTIONS
 	 *
 	 * [--readonly]
-	 * : Enable abilities in read-only mode (skip enabling edit abilities).
+	 * : Enable abilities in read-only mode (turns edit abilities off).
 	 *
 	 * [--with-mcp]
 	 * : Also enable the Astra MCP Server endpoint.
@@ -49,10 +49,10 @@ class Astra_Abilities_CLI {
 		Astra_API_Init::update_admin_settings_option( 'enable_abilities', true );
 		WP_CLI::success( 'Astra abilities enabled.' );
 
-		if ( ! \WP_CLI\Utils\get_flag_value( $assoc_args, 'readonly', false ) ) {
-			Astra_API_Init::update_admin_settings_option( 'enable_edit_abilities', true );
-			WP_CLI::success( 'Astra edit abilities enabled.' );
-		}
+		// Save the setting either way: edit abilities count as enabled when it was never saved.
+		$readonly = (bool) \WP_CLI\Utils\get_flag_value( $assoc_args, 'readonly', false );
+		Astra_API_Init::update_admin_settings_option( 'enable_edit_abilities', ! $readonly );
+		WP_CLI::success( $readonly ? 'Astra edit abilities disabled.' : 'Astra edit abilities enabled.' );
 
 		if ( \WP_CLI\Utils\get_flag_value( $assoc_args, 'with-mcp', false ) ) {
 			Astra_API_Init::update_admin_settings_option( 'enable_mcp_server', true );
@@ -123,7 +123,7 @@ class Astra_Abilities_CLI {
 		global $wp_version;
 
 		$abilities_enabled  = Astra_API_Init::get_admin_settings_option( 'enable_abilities', false );
-		$edit_enabled       = Astra_API_Init::get_admin_settings_option( 'enable_edit_abilities', false );
+		$edit_enabled       = Astra_API_Init::get_admin_settings_option( 'enable_edit_abilities', true );
 		$mcp_enabled        = Astra_API_Init::get_admin_settings_option( 'enable_mcp_server', false );
 		$api_available      = function_exists( 'wp_register_ability' );
 		$mcp_adapter_active = class_exists( 'WP\MCP\Plugin' );

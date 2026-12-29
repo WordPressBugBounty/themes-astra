@@ -54,22 +54,46 @@ class Astra_Get_Global_Palette extends Astra_Abstract_Ability {
 				'active_palette'    => array(
 					'type'        => 'object',
 					'description' => 'Active palette details including palette_id, is_current flag, and colors with hex values and labels.',
+					'properties'  => array(
+						'colors' => array(
+							'type'        => 'object',
+							'description' => 'Hex value and label of each color, keyed by slot number.',
+						),
+					),
 				),
 				'current_palette'   => array(
 					'type'        => 'string',
 					'description' => 'Current active palette ID.',
 				),
 				'available_presets' => array(
-					'type'        => 'object',
-					'description' => 'Available color presets with name and color values.',
+					'type'                 => 'object',
+					'description'          => 'Available color presets with name and color values.',
+					'additionalProperties' => array(
+						'type'       => 'object',
+						'properties' => array(
+							'colors' => array(
+								'type'        => 'object',
+								'description' => 'Hex value and label of each color, keyed by slot number.',
+							),
+						),
+					),
 				),
 				'total_presets'     => array(
 					'type'        => 'integer',
 					'description' => 'Total number of available presets.',
 				),
 				'all_palettes'      => array(
-					'type'        => 'object',
-					'description' => 'All palettes (palette_1 through palette_4) with their colors when no specific palette is requested.',
+					'type'                 => 'object',
+					'description'          => 'All palettes (palette_1 through palette_4) with their colors when no specific palette is requested.',
+					'additionalProperties' => array(
+						'type'       => 'object',
+						'properties' => array(
+							'colors' => array(
+								'type'        => 'object',
+								'description' => 'Hex value of each color, keyed by slot number.',
+							),
+						),
+					),
 				),
 				'custom_colors'     => array(
 					'type'        => 'array',

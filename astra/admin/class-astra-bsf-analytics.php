@@ -936,6 +936,23 @@ class Astra_BSF_Analytics {
 		);
 	}
 
+	/**
+	 * Track the first click on the dashboard Zip AI redesign nudge, once per site.
+	 *
+	 * @since 4.14.6
+	 * @return void
+	 */
+	public static function track_zip_ai_nudge_click() {
+		self::$events->track(
+			'zip_ai_nudge_clicked',
+			ASTRA_THEME_VERSION,
+			array(
+				'plan'               => defined( 'ASTRA_EXT_VER' ) ? 'pro' : 'free',
+				'days_since_install' => (string) self::get_days_since_install(),
+			)
+		);
+	}
+
 	// ============================================
 	// Helper Methods
 	// ============================================

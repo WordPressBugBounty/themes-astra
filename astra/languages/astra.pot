@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Astra 4.14.5\n"
+"Project-Id-Version: Astra 4.14.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/astra\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-14T08:00:17+00:00\n"
+"POT-Creation-Date: 2026-12-29T10:20:23+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: astra\n"
@@ -107,29 +107,29 @@ msgstr ""
 msgid "No post data found!"
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:238
-#: admin/includes/class-astra-admin-ajax.php:272
+#: admin/includes/class-astra-admin-ajax.php:258
+#: admin/includes/class-astra-admin-ajax.php:292
 msgid "Successfully saved data!"
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:317
+#: admin/includes/class-astra-admin-ajax.php:337
 msgid "Plugin slug is missing."
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:340
+#: admin/includes/class-astra-admin-ajax.php:360
 msgid "Plugin installation function not found."
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:376
-#: admin/includes/class-astra-admin-ajax.php:447
+#: admin/includes/class-astra-admin-ajax.php:396
+#: admin/includes/class-astra-admin-ajax.php:467
 msgid "No plugin specified"
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:410
+#: admin/includes/class-astra-admin-ajax.php:430
 msgid "Plugin Successfully Activated"
 msgstr ""
 
-#: admin/includes/class-astra-admin-ajax.php:470
+#: admin/includes/class-astra-admin-ajax.php:490
 msgid "Plugin Successfully Deactivated"
 msgstr ""
 
@@ -387,7 +387,7 @@ msgstr ""
 
 #: admin/includes/class-astra-menu.php:238
 #: admin/includes/class-astra-menu.php:239
-#: admin/includes/class-astra-menu.php:762
+#: admin/includes/class-astra-menu.php:841
 msgid "Custom Layouts"
 msgstr ""
 
@@ -434,22 +434,22 @@ msgstr ""
 msgid "Configuring"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:463
+#: admin/includes/class-astra-menu.php:542
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:92
 #: inc/customizer/class-astra-customizer.php:294
 #: inc/customizer/class-astra-customizer.php:306
 msgid "Site Identity"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:467
+#: admin/includes/class-astra-menu.php:546
 msgid "Header Settings"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:471
+#: admin/includes/class-astra-menu.php:550
 msgid "Footer Settings"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:475
+#: admin/includes/class-astra-menu.php:554
 #: inc/addons/scroll-to-top/classes/customizer/class-astra-scroll-to-top-configs.php:221
 #: inc/addons/scroll-to-top/classes/customizer/class-astra-scroll-to-top-configs.php:237
 #: inc/compatibility/woocommerce/customizer/sections/class-astra-woo-store-notice-configs.php:43
@@ -465,8 +465,8 @@ msgstr ""
 msgid "Color"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:479
-#: admin/includes/class-astra-menu.php:645
+#: admin/includes/class-astra-menu.php:558
+#: admin/includes/class-astra-menu.php:724
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:317
 #: inc/customizer/class-astra-customizer.php:2009
 #: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:335
@@ -478,7 +478,8 @@ msgid "Typography"
 msgstr ""
 
 #. translators: %s Index
-#: admin/includes/class-astra-menu.php:483
+#: admin/includes/class-astra-menu.php:562
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:429
 #: inc/compatibility/edd/customizer/sections/layout/class-astra-edd-archive-layout-configs.php:156
 #: inc/core/builder/class-astra-builder-options.php:1339
 #: inc/core/builder/class-astra-builder-options.php:1508
@@ -488,11 +489,11 @@ msgstr ""
 msgid "Button"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:487
+#: admin/includes/class-astra-menu.php:566
 msgid "Blog Options"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:491
+#: admin/includes/class-astra-menu.php:570
 #: inc/customizer/configurations/builder/footer/configs/above-footer.php:82
 #: inc/customizer/configurations/builder/footer/configs/below-footer.php:82
 #: inc/customizer/configurations/builder/footer/configs/menu-footer.php:70
@@ -505,43 +506,43 @@ msgstr ""
 msgid "Layout"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:526
+#: admin/includes/class-astra-menu.php:605
 #: admin/assets/build/dashboard-app.js:7
 #: admin/assets/build/dashboard-app.js:23
 msgid "Starter Templates"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:527
+#: admin/includes/class-astra-menu.php:606
 msgid "Create professional designed pixel perfect websites in minutes. Get access to 300+ pre-made full website templates for your favorite page builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:632
+#: admin/includes/class-astra-menu.php:711
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:386
 msgid "Colors & Background"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:639
-#: admin/includes/class-astra-menu.php:652
-#: admin/includes/class-astra-menu.php:665
-#: admin/includes/class-astra-menu.php:678
-#: admin/includes/class-astra-menu.php:691
-#: admin/includes/class-astra-menu.php:704
-#: admin/includes/class-astra-menu.php:717
-#: admin/includes/class-astra-menu.php:730
-#: admin/includes/class-astra-menu.php:743
-#: admin/includes/class-astra-menu.php:756
-#: admin/includes/class-astra-menu.php:771
-#: admin/includes/class-astra-menu.php:784
-#: admin/includes/class-astra-menu.php:799
-#: admin/includes/class-astra-menu.php:813
-#: admin/includes/class-astra-menu.php:827
-#: admin/includes/class-astra-menu.php:842
-#: admin/includes/class-astra-menu.php:856
-#: admin/includes/class-astra-menu.php:869
+#: admin/includes/class-astra-menu.php:718
+#: admin/includes/class-astra-menu.php:731
+#: admin/includes/class-astra-menu.php:744
+#: admin/includes/class-astra-menu.php:757
+#: admin/includes/class-astra-menu.php:770
+#: admin/includes/class-astra-menu.php:783
+#: admin/includes/class-astra-menu.php:796
+#: admin/includes/class-astra-menu.php:809
+#: admin/includes/class-astra-menu.php:822
+#: admin/includes/class-astra-menu.php:835
+#: admin/includes/class-astra-menu.php:850
+#: admin/includes/class-astra-menu.php:863
+#: admin/includes/class-astra-menu.php:878
+#: admin/includes/class-astra-menu.php:892
+#: admin/includes/class-astra-menu.php:906
+#: admin/includes/class-astra-menu.php:921
+#: admin/includes/class-astra-menu.php:935
+#: admin/includes/class-astra-menu.php:948
 msgid "Documentation"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:658
+#: admin/includes/class-astra-menu.php:737
 #: inc/addons/breadcrumbs/customizer/class-astra-breadcrumbs-configs.php:326
 #: inc/customizer/class-astra-extended-base-configuration.php:59
 #: inc/customizer/configurations/builder/base/class-astra-html-component-configs.php:174
@@ -558,42 +559,42 @@ msgstr ""
 msgid "Spacing"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:671
+#: admin/includes/class-astra-menu.php:750
 msgid "Blog Pro"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:684
+#: admin/includes/class-astra-menu.php:763
 #: inc/customizer/configurations/layout/class-astra-header-layout-configs.php:394
 msgid "Mobile Header"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:697
+#: admin/includes/class-astra-menu.php:776
 msgid "Header Sections"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:710
+#: admin/includes/class-astra-menu.php:789
 #: inc/customizer/configurations/builder/header/configs/header-builder.php:753
 #: inc/metabox/class-astra-elementor-editor-settings.php:484
 #: inc/metabox/class-astra-meta-boxes.php:718
 msgid "Sticky Header"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:723
+#: admin/includes/class-astra-menu.php:802
 #: admin/assets/build/dashboard-app.js:13
 msgid "Site Layouts"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:736
+#: admin/includes/class-astra-menu.php:815
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:166
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:306
 msgid "Footer Widgets"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:749
+#: admin/includes/class-astra-menu.php:828
 msgid "Nav Menu"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:762
+#: admin/includes/class-astra-menu.php:841
 #: admin/includes/class-astra-theme-builder-free.php:83
 #: admin/includes/class-astra-theme-builder-free.php:153
 #: admin/includes/class-astra-theme-builder-free.php:154
@@ -602,129 +603,129 @@ msgstr ""
 msgid "Site Builder"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:763
+#: admin/includes/class-astra-menu.php:842
 msgid "Add content conditionally in the various hook areas of the theme."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:777
+#: admin/includes/class-astra-menu.php:856
 #: inc/core/builder/class-astra-builder-helper.php:783
 #: inc/core/builder/class-astra-builder-helper.php:963
 #: inc/customizer/class-astra-customizer-register-sections-panels.php:265
 msgid "Accessibility"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:790
+#: admin/includes/class-astra-menu.php:869
 msgid "Page Headers"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:791
+#: admin/includes/class-astra-menu.php:870
 msgid "Make your header layouts look more appealing and sexy!"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:835
+#: admin/includes/class-astra-menu.php:914
 msgid "Supercharge your LearnDash website with amazing design features."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:862
+#: admin/includes/class-astra-menu.php:941
 #: admin/assets/build/dashboard-app.js:13
 #: admin/assets/build/dashboard-app.js:16
 msgid "White Label"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:891
+#: admin/includes/class-astra-menu.php:970
 msgid "#1 Sales Funnel WordPress Builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:891
+#: admin/includes/class-astra-menu.php:970
 msgid "Build high-converting E-Commerce stores with CartFlows, the ultimate checkout and funnel builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:907
+#: admin/includes/class-astra-menu.php:986
 msgid "Modern Cart: A smarter way to sell"
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:907
+#: admin/includes/class-astra-menu.php:986
 msgid "Say goodbye to slow checkouts – boost sales with a smooth, hassle-free experience."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:922
+#: admin/includes/class-astra-menu.php:1001
 msgid "Recover lost revenue automatically."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:922
+#: admin/includes/class-astra-menu.php:1001
 msgid "Capture emails at checkout and send follow-up emails to recover lost revenue."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:937
+#: admin/includes/class-astra-menu.php:1016
 msgid "Turn variation dropdowns into swatches."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:937
+#: admin/includes/class-astra-menu.php:1016
 msgid "Convert WooCommerce variation dropdown attributes into attractive swatches instantly."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:989
+#: admin/includes/class-astra-menu.php:1068
 msgid "Extend Elementor with premium widgets."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1005
+#: admin/includes/class-astra-menu.php:1084
 msgid "Extend Beaver Builder with premium modules."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1027
+#: admin/includes/class-astra-menu.php:1106
 msgid "Free WordPress Page Builder."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1042
+#: admin/includes/class-astra-menu.php:1121
 msgid "A versatile form builder plugin."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1056
+#: admin/includes/class-astra-menu.php:1135
 msgid "Lightweight SEO to rank higher."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1070
+#: admin/includes/class-astra-menu.php:1149
 msgid "Reliable email delivery via SMTP."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1084
+#: admin/includes/class-astra-menu.php:1163
 msgid "Cookie consent & compliance made simple."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1098
+#: admin/includes/class-astra-menu.php:1177
 msgid "Email marketing, automation & CRM."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1114
+#: admin/includes/class-astra-menu.php:1193
 msgid "Sell products, services, subscriptions & more."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1129
+#: admin/includes/class-astra-menu.php:1208
 msgid "Automate your WordPress setup."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1143
+#: admin/includes/class-astra-menu.php:1222
 msgid "Membership & content restriction."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1157
+#: admin/includes/class-astra-menu.php:1236
 msgid "Collect donations & run fundraisers."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1171
+#: admin/includes/class-astra-menu.php:1250
 msgid "Ultimate video player for WordPress."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1185
+#: admin/includes/class-astra-menu.php:1264
 msgid "A/B testing & revenue tracking."
 msgstr ""
 
-#: admin/includes/class-astra-menu.php:1257
+#: admin/includes/class-astra-menu.php:1336
 msgid "Thank you for using"
 msgstr ""
 
 #. translators: 1: Astra, 2: Theme rating link
-#: admin/includes/class-astra-menu.php:1261
+#: admin/includes/class-astra-menu.php:1340
 #, php-format
 msgid "Enjoyed %1$s? Please leave us a %2$s rating. We really appreciate your support!"
 msgstr ""
@@ -2452,6 +2453,7 @@ msgid "Copy"
 msgstr ""
 
 #: assets/svg/logo-svg-icons/icons-v6-0.php:6034
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:67
 #: inc/customizer/configurations/builder/footer/configs/copyright.php:31
 msgid "Copyright"
 msgstr ""
@@ -4974,7 +4976,7 @@ msgid "MedApps"
 msgstr ""
 
 #: assets/svg/logo-svg-icons/icons-v6-2.php:1947
-#: inc/extras.php:1279
+#: inc/extras.php:1289
 msgid "Medium"
 msgstr ""
 
@@ -8154,6 +8156,254 @@ msgstr[1] ""
 msgid "Comments Navigation"
 msgstr ""
 
+#: inc/abilities/admin/menus/class-astra-create-menu.php:29
+msgid "Create Navigation Menu"
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-create-menu.php:30
+msgid "Creates an empty navigation menu and returns its ID. Use astra/update-menu-items to add items. A menu needs a location to show in the Astra header or footer: on a live site add the items first and then assign it with astra/update-menu-locations, so visitors never see an empty menu."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-create-menu.php:70
+msgid "Menu name. Must not be used by another menu."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-create-menu.php:74
+msgid "Menu locations to assign the new menu to, e.g. \"primary\". Replaces the menu shown there now. Call astra/list-menus to see the locations on this site."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-create-menu.php:132
+msgid "Menu name is required."
+msgstr ""
+
+#. translators: 1: menu name, 2: menu ID
+#: inc/abilities/admin/menus/class-astra-create-menu.php:140
+#, php-format
+msgid "A menu named \"%1$s\" already exists with ID %2$d."
+msgstr ""
+
+#. translators: 1: menu name, 2: menu ID
+#: inc/abilities/admin/menus/class-astra-create-menu.php:160
+#, php-format
+msgid "Created menu \"%1$s\" with ID %2$d."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-create-menu.php:171
+msgid "It is not assigned to a location yet. Use astra/update-menu-locations to show it in the header or footer."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-list-menus.php:29
+msgid "List Navigation Menus"
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-list-menus.php:30
+msgid "Lists the navigation menus on the site and the available menu locations, with the menu assigned to each location and whether its header or footer component is placed. Pass menu_id to also get the items of that menu with their IDs, parents and order. Call this first to find the IDs the other menu abilities need."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-list-menus.php:59
+msgid "Menu ID. Returns only this menu, with its items."
+msgstr ""
+
+#. translators: %d: number of menus
+#: inc/abilities/admin/menus/class-astra-list-menus.php:145
+#, php-format
+msgid "Found %d menu."
+msgid_plural "Found %d menus."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: menu location label, 2: language name
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:61
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:96
+msgid "loggedin_account_menu is not visible yet: set Profile Action to Menu in the Customizer, under Header Builder > Account."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:97
+msgid "loggedin_account_menu is not visible, because the account menu needs Astra Pro."
+msgstr ""
+
+#. translators: %s: comma-separated list of menu locations
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:109
+#, php-format
+msgid "Not visible yet, because the component is not placed in the header or footer: %s. Use astra/update-header-builder or astra/update-footer-builder to place it."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:227
+msgid "Menu not found. Use astra/list-menus to see the menus on this site."
+msgstr ""
+
+#. translators: 1: item number in the request, 2: error message
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:299
+#, php-format
+msgid "Item %1$d: %2$s No changes were saved."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:420
+msgid "Each item must be an object."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:428
+msgid "This item ID is not in the menu."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:432
+msgid "This item ID is listed more than once."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:461
+msgid "An item cannot be moved inside itself or one of its own sub-items."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:489
+msgid "This ref is already used by another item."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:512
+msgid "parent_ref must match the ref of an item listed earlier in this request."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:529
+msgid "parent_id is not an item in this menu."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:596
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:660
+msgid "A custom link needs a title."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:613
+msgid "object_id must be a published page, post or other content that can be added to menus."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:627
+msgid "object_id must be a category, tag or other term that can be added to menus."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:636
+msgid "A new item needs a type: post_type, taxonomy or custom."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:649
+msgid "type and object_id cannot be changed on an existing item. Add a new item instead."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:710
+msgid "A custom link needs a full URL such as https://example.com, a path starting with / such as /contact, or #section."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:723
+msgid "url can only be set on custom links."
+msgstr ""
+
+#. translators: %s: error message
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:804
+#, php-format
+msgid "Saving stopped part way, so some items may have changed: %s Use astra/list-menus to check the menu."
+msgstr ""
+
+#. translators: %s: comma-separated list of menu item IDs
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:811
+#, php-format
+msgid "Items already added, so do not add them again: %s."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-menus-helper.php:846
+msgid "Could not save the item order."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:29
+msgid "Update Navigation Menu Items"
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:30
+msgid "Adds, edits, nests and reorders the items of one navigation menu in a single call. Leave out id to add an item, or pass id to edit or move an existing one. Items not listed keep their settings and are never removed. If any item is invalid, nothing is saved. Call astra/list-menus with menu_id first to see the current items."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:70
+msgid "ID of the menu to change."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:76
+msgid "Items to add or edit, applied in the given order. Up to 200 per call."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:84
+msgid "Existing menu item ID to edit. Leave out to add a new item."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:89
+msgid "New items only. \"post_type\" for a page, post or other content, \"taxonomy\" for a category, tag or other term, \"custom\" for a link."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:93
+msgid "New items only. ID of the published page, post or term to link to."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:97
+msgid "Menu label. Required for custom links. Leave out on other new items to use the page, post or term title."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:101
+msgid "Link URL. Custom links only."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:105
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:62
+msgid "Open the link in a new tab."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:110
+msgid "Existing menu item ID to nest this item under. Use 0 for the top level."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:114
+msgid "Temporary name for this item, so later items in the same call can nest under it with parent_ref."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:118
+msgid "The ref of an earlier item in this call to nest this item under."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:123
+msgid "Position among the items with the same parent, starting at 1. New items go last when left out."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:192
+msgid "Give at least one item to add or edit."
+msgstr ""
+
+#. translators: 1: menu name, 2: number of added items, 3: number of updated items
+#: inc/abilities/admin/menus/class-astra-update-menu-items.php:203
+#, php-format
+msgid "Updated menu \"%1$s\": %2$d added, %3$d updated."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-locations.php:29
+msgid "Update Navigation Menu Locations"
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-locations.php:30
+msgid "Assigns navigation menus to menu locations such as the primary, secondary, off-canvas, footer or logged-in account menu, or clears a location. Locations not listed keep their menu. With Polylang, each other language has its own location, such as primary___fr. Call astra/list-menus first to see the menu IDs and the locations on this site."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-locations.php:61
+msgid "Menu ID for each location to change, e.g. {\"primary\": 12, \"footer_menu\": 15}. Use 0 to clear a location."
+msgstr ""
+
+#: inc/abilities/admin/menus/class-astra-update-menu-locations.php:112
+msgid "Give at least one location to change."
+msgstr ""
+
+#. translators: %s: comma-separated list of menu locations
+#: inc/abilities/admin/menus/class-astra-update-menu-locations.php:123
+#, php-format
+msgid "Updated menu locations: %s."
+msgstr ""
+
 #: inc/abilities/admin/postmeta/class-astra-get-postmeta.php:23
 msgid "Get Post-Specific Meta Settings (Individual Posts/Pages)"
 msgstr ""
@@ -8171,21 +8421,21 @@ msgstr ""
 #: inc/abilities/admin/settings/performance/class-astra-update-load-google-fonts-locally.php:108
 #: inc/abilities/admin/settings/performance/class-astra-update-performance.php:109
 #: inc/abilities/admin/settings/performance/class-astra-update-preload-local-fonts.php:108
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:110
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:145
 #: inc/abilities/customizer/footer/class-astra-get-footer-builder.php:94
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder-design.php:147
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder.php:319
-#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:156
+#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:188
 #: inc/abilities/customizer/general/breadcrumb/class-astra-update-breadcrumb.php:230
 #: inc/abilities/customizer/general/scroll-to-top/class-astra-get-scroll-to-top.php:99
 #: inc/abilities/customizer/general/scroll-to-top/class-astra-update-scroll-to-top.php:142
 #: inc/abilities/customizer/globals/colors/class-astra-update-background-colors.php:212
-#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:121
+#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:156
 #: inc/abilities/customizer/header/class-astra-get-header-builder.php:105
-#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:100
+#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:101
 #: inc/abilities/customizer/header/class-astra-update-header-builder-design.php:149
 #: inc/abilities/customizer/header/class-astra-update-header-builder.php:320
-#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:96
+#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:162
 #: inc/abilities/customizer/header/transparent/class-astra-update-transparent-header.php:236
 msgid "Astra theme is not active."
 msgstr ""
@@ -8199,20 +8449,20 @@ msgstr ""
 #: inc/abilities/admin/settings/performance/class-astra-update-load-google-fonts-locally.php:109
 #: inc/abilities/admin/settings/performance/class-astra-update-performance.php:110
 #: inc/abilities/admin/settings/performance/class-astra-update-preload-local-fonts.php:109
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:111
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:146
 #: inc/abilities/customizer/footer/class-astra-get-footer-builder.php:95
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder-design.php:148
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder.php:320
-#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:157
+#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:189
 #: inc/abilities/customizer/general/breadcrumb/class-astra-update-breadcrumb.php:231
 #: inc/abilities/customizer/general/scroll-to-top/class-astra-get-scroll-to-top.php:100
 #: inc/abilities/customizer/general/scroll-to-top/class-astra-update-scroll-to-top.php:143
-#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:122
+#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:157
 #: inc/abilities/customizer/header/class-astra-get-header-builder.php:106
-#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:101
+#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:102
 #: inc/abilities/customizer/header/class-astra-update-header-builder-design.php:150
 #: inc/abilities/customizer/header/class-astra-update-header-builder.php:321
-#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:97
+#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:163
 #: inc/abilities/customizer/header/transparent/class-astra-update-transparent-header.php:237
 msgid "Please activate the Astra theme to use this feature."
 msgstr ""
@@ -8466,11 +8716,11 @@ msgstr ""
 msgid "Astra theme customization abilities for typography, colors, layout, and design settings."
 msgstr ""
 
-#: inc/abilities/class-astra-abilities-init.php:244
+#: inc/abilities/class-astra-abilities-init.php:260
 msgid "Astra MCP Server"
 msgstr ""
 
-#: inc/abilities/class-astra-abilities-init.php:245
+#: inc/abilities/class-astra-abilities-init.php:261
 msgid "Astra MCP Server for theme customization and design settings."
 msgstr ""
 
@@ -8479,15 +8729,202 @@ msgid "An unknown error occurred."
 msgstr ""
 
 #. translators: %s: error message
-#: inc/abilities/class-astra-abstract-ability.php:134
+#: inc/abilities/class-astra-abstract-ability.php:156
 #, php-format
 msgid "An unexpected error occurred: %s"
 msgstr ""
 
 #. translators: %s: error message
-#: inc/abilities/class-astra-abstract-ability.php:137
+#: inc/abilities/class-astra-abstract-ability.php:159
 #, php-format
 msgid "A system error occurred: %s"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:68
+#: inc/admin-functions.php:77
+#: inc/customizer/configurations/builder/footer/configs/menu-footer.php:42
+#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:89
+#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:127
+#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:159
+msgid "Footer Menu"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:80
+#: inc/admin-functions.php:42
+#: inc/core/builder/class-astra-builder-helper.php:741
+#: inc/core/builder/class-astra-builder-helper.php:896
+#: inc/customizer/configurations/builder/header/configs/mobile-menu.php:41
+msgid "Off-Canvas Menu"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:81
+#: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:826
+#: inc/core/builder/class-astra-builder-helper.php:699
+#: inc/core/builder/class-astra-builder-helper.php:901
+#: inc/customizer/configurations/builder/header/configs/account.php:95
+msgid "Account"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:82
+#: inc/core/builder/class-astra-builder-helper.php:735
+#: inc/core/builder/class-astra-builder-helper.php:891
+#: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:32
+msgid "Toggle Button"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:96
+msgid "The Header Footer Builder is not active on this site."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:182
+msgid "Unknown component."
+msgstr ""
+
+#. translators: %s: comma-separated list of refused URLs
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:214
+#, php-format
+msgid "These URLs are not allowed and nothing was saved: %s. Use an http, https, mailto or tel link, or an empty string to clear the link."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:271
+msgid "Menu ID must be 0 or higher. Use 0 to clear the menu."
+msgstr ""
+
+#. translators: 1: component ID, 2: comma-separated list of accepted fields
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:322
+#, php-format
+msgid "No valid content fields were given for %1$s. Accepted fields: %2$s."
+msgstr ""
+
+#. translators: 1: component ID, 2: builder name, 3: comma-separated list of component IDs
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:375
+#, php-format
+msgid "Component \"%1$s\" is not available in the %2$s builder on this site. Available components: %3$s."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:382
+msgid "Footer buttons need Astra Pro."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:428
+msgid "HTML"
+msgstr ""
+
+#. translators: 1: index
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:430
+#: inc/customizer/configurations/builder/base/class-astra-social-icon-component-configs.php:59
+#: inc/customizer/configurations/builder/base/class-astra-social-icon-component-configs.php:352
+msgid "Social Icons"
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:431
+#: inc/customizer/configurations/builder/header/configs/menu.php:635
+#: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:62
+msgid "Menu"
+msgstr ""
+
+#. translators: %s: menu location slug
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:493
+#, php-format
+msgid "Menu location \"%s\" is not registered. Place the menu component in the builder first."
+msgstr ""
+
+#. translators: %d: menu ID
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:525
+#, php-format
+msgid "Menu with ID %d does not exist."
+msgstr ""
+
+#. translators: 1: comma-separated unknown IDs, 2: comma-separated existing IDs
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:638
+#, php-format
+msgid "Unknown social icon IDs: %1$s. Existing IDs: %2$s. Add new networks from the Customizer first."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:646
+msgid "No social icon items with an ID and a url, label or enabled value were given."
+msgstr ""
+
+#. translators: 1: field name, 2: comma-separated list of allowed values
+#: inc/abilities/customizer/builder/class-astra-builder-content-helper.php:745
+#, php-format
+msgid "Invalid value for %1$s and nothing was saved. Allowed values: %2$s."
+msgstr ""
+
+#. translators: %s: builder name
+#: inc/abilities/customizer/builder/class-astra-get-builder-content-ability.php:49
+#, php-format
+msgid "Optional %s component ID (e.g. \"html-1\", \"button-1\", \"social-icons-1\"). Leave empty to get every component."
+msgstr ""
+
+#. translators: %s: builder name
+#: inc/abilities/customizer/builder/class-astra-get-builder-content-ability.php:116
+#, php-format
+msgid "Retrieved %s builder component content successfully."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:58
+msgid "Link URL."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:66
+msgid "Link rel attribute, e.g. \"nofollow\"."
+msgstr ""
+
+#. translators: %s: get ability ID
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:84
+#, php-format
+msgid "Component ID to update. Call %s first to see the components available on this site and the fields each accepts."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:90
+msgid "HTML content for HTML and copyright components. Supports the [copyright], [current_year], [site_title] and [theme_author] shortcodes."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:94
+msgid "Button text, or the toggle button label."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:96
+msgid "Button link. Only the given keys change."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:99
+msgid "Social icon items to change, matched by ID. Items not listed keep their values. New networks cannot be added here."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:106
+msgid "Existing item ID, e.g. \"facebook\"."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:110
+msgid "Profile URL."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:114
+msgid "Label text."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:118
+msgid "Show or hide this network."
+msgstr ""
+
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:125
+msgid "WordPress menu ID to show in a menu component. Use 0 to clear it. Call astra/list-menus to see the menus."
+msgstr ""
+
+#. translators: 1: component ID, 2: comma-separated list of updated fields
+#: inc/abilities/customizer/builder/class-astra-update-builder-content-ability.php:188
+#, php-format
+msgid "Updated %1$s: %2$s."
+msgstr ""
+
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-content.php:30
+msgid "Get Astra Footer Builder Content"
+msgstr ""
+
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-content.php:31
+msgid "Retrieves the content of Astra footer builder components available on this site: copyright, HTML blocks, buttons, social icons and footer menu. Returns the fields and current values of each component."
 msgstr ""
 
 #: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:23
@@ -8498,21 +8935,21 @@ msgstr ""
 msgid "Retrieves design options for Astra footer builder sections (above, primary, below) including background, border color, border size, padding and margin."
 msgstr ""
 
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:120
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:155
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder-design.php:164
-#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:131
+#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:166
 #: inc/abilities/customizer/header/class-astra-update-header-builder-design.php:166
 msgid "Invalid section provided."
 msgstr ""
 
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:121
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:156
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder-design.php:165
-#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:132
+#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:167
 #: inc/abilities/customizer/header/class-astra-update-header-builder-design.php:167
 msgid "Section must be one of: above, primary, below."
 msgstr ""
 
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:142
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder-design.php:177
 msgid "Retrieved footer builder design options successfully. IMPORTANT: When presenting any colors to the user, you MUST show visual color previews using this markdown format if valid color code: ![#HEXCODE](https://via.placeholder.com/15/HEXCODE/000000?text=+) `#HEXCODE` - Replace HEXCODE with the actual hex color value."
 msgstr ""
 
@@ -8524,8 +8961,16 @@ msgstr ""
 msgid "Retrieves the current Astra theme footer builder configuration including desktop and mobile layouts with components like buttons, HTML blocks, widgets, social icons, footer menu, and copyright positioned in above footer, primary footer, and below footer sections."
 msgstr ""
 
-#: inc/abilities/customizer/footer/class-astra-get-footer-builder.php:169
+#: inc/abilities/customizer/footer/class-astra-get-footer-builder.php:173
 msgid "Retrieved footer builder settings successfully."
+msgstr ""
+
+#: inc/abilities/customizer/footer/class-astra-update-footer-builder-content.php:30
+msgid "Update Astra Footer Builder Content"
+msgstr ""
+
+#: inc/abilities/customizer/footer/class-astra-update-footer-builder-content.php:31
+msgid "Updates the content of one Astra footer builder component: copyright text, HTML block content, button text and link, social icon links, or the menu shown in the footer menu. Use astra/update-footer-builder to place components and astra/update-footer-builder-design to style rows."
 msgstr ""
 
 #: inc/abilities/customizer/footer/class-astra-update-footer-builder-design.php:23
@@ -8665,7 +9110,7 @@ msgstr ""
 msgid "Retrieves the current Astra theme breadcrumb settings including position, alignment, display settings, separator, typography, colors, and spacing."
 msgstr ""
 
-#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:215
+#: inc/abilities/customizer/general/breadcrumb/class-astra-get-breadcrumb.php:247
 msgid "Retrieved breadcrumb settings successfully. IMPORTANT: When presenting any colors to the user, you MUST show visual color previews using this markdown format if valid color code: ![#HEXCODE](https://via.placeholder.com/15/HEXCODE/000000?text=+) `#HEXCODE` - Replace HEXCODE with the actual hex color value."
 msgstr ""
 
@@ -9180,29 +9625,29 @@ msgstr ""
 msgid "Retrieves the current active Astra theme global color palette (palette_1 through palette_4) with its color values. Also returns all available color presets (Oak, Viola, Cedar, Willow, Lily, Rose, Sage, Flare, Maple, Birch, Dark) that can be applied to any palette."
 msgstr ""
 
-#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:118
+#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:142
 #: inc/abilities/customizer/globals/colors/class-astra-update-global-palette.php:150
 msgid "Astra Global Palette is not available."
 msgstr ""
 
-#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:119
+#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:143
 #: inc/abilities/customizer/globals/colors/class-astra-update-global-palette.php:151
 msgid "Please ensure Astra theme is active."
 msgstr ""
 
 #. translators: %s: palette ID
-#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:131
+#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:155
 #: inc/abilities/customizer/globals/colors/class-astra-update-global-palette.php:162
 #, php-format
 msgid "Invalid palette ID: %s."
 msgstr ""
 
-#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:132
+#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:156
 #: inc/abilities/customizer/globals/colors/class-astra-update-global-palette.php:163
 msgid "Must be one of: palette_1, palette_2, palette_3, palette_4"
 msgstr ""
 
-#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:197
+#: inc/abilities/customizer/globals/colors/class-astra-get-global-palette.php:221
 #, php-format
 msgid "Retrieved active global palette: %1$s (currently using %2$d colors). Also retrieved %3$d available color presets: %4$s."
 msgstr ""
@@ -9799,7 +10244,7 @@ msgid "Lists the most popular and frequently used Google Font families available
 msgstr ""
 
 #. translators: %d: number of font families
-#: inc/abilities/customizer/globals/typography/class-astra-list-font-families.php:182
+#: inc/abilities/customizer/globals/typography/class-astra-list-font-families.php:188
 #, php-format
 msgid "Found %d font families."
 msgstr ""
@@ -9904,6 +10349,14 @@ msgstr ""
 msgid "Retrieved header builder settings. %1$d widgets available, %2$d layouts configured."
 msgstr ""
 
+#: inc/abilities/customizer/header/class-astra-get-header-builder-content.php:30
+msgid "Get Astra Header Builder Content"
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-get-header-builder-content.php:31
+msgid "Retrieves the content of Astra header builder components available on this site: HTML blocks, buttons, social icons, menus, account and toggle button. Returns the fields and current values of each component."
+msgstr ""
+
 #: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:25
 msgid "Get Astra Header Builder Design Options"
 msgstr ""
@@ -9912,7 +10365,7 @@ msgstr ""
 msgid "Retrieves design options for Astra header builder sections (above, primary, below) including background, border color, border size, padding and margin."
 msgstr ""
 
-#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:153
+#: inc/abilities/customizer/header/class-astra-get-header-builder-design.php:188
 msgid "Retrieved header builder design options successfully. IMPORTANT: When presenting any colors to the user, you MUST show visual color previews using this markdown format if valid color code: ![#HEXCODE](https://via.placeholder.com/15/HEXCODE/000000?text=+) `#HEXCODE` - Replace HEXCODE with the actual hex color value."
 msgstr ""
 
@@ -9924,7 +10377,7 @@ msgstr ""
 msgid "Retrieves the current Astra theme header builder configuration including desktop and mobile layouts with components like buttons, HTML blocks, menus, widgets, social icons, and search positioned in above header, primary header, and below header sections."
 msgstr ""
 
-#: inc/abilities/customizer/header/class-astra-get-header-builder.php:197
+#: inc/abilities/customizer/header/class-astra-get-header-builder.php:201
 msgid "Retrieved header builder settings successfully."
 msgstr ""
 
@@ -9933,15 +10386,15 @@ msgid "Migrate Astra Header Component IDs"
 msgstr ""
 
 #: inc/abilities/customizer/header/class-astra-migrate-header-components.php:30
-msgid "Scans and fixes incorrect header builder component IDs. Automatically converts variations like menu_secondary to menu-2, social_1 to social-icons-1, etc. Use this when header components are not showing in customizer/frontend due to incorrect IDs."
+msgid "Only repairs incorrect header builder component IDs, for example menu_secondary to menu-2 or button_1 to button-1. Does not edit component settings like button text, links or HTML; use astra/update-header-builder-content for that. Use this when header components are not showing in the customizer or on the frontend because of incorrect IDs."
 msgstr ""
 
-#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:141
+#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:142
 msgid "No component IDs need migration. All component IDs are already correct."
 msgstr ""
 
 #. translators: %d: number of fixes
-#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:159
+#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:160
 #, php-format
 msgid "Successfully migrated %d component ID. Changes are now visible in customizer and frontend."
 msgid_plural "Successfully migrated %d component IDs. Changes are now visible in customizer and frontend."
@@ -9949,12 +10402,48 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of fixes
-#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:170
+#: inc/abilities/customizer/header/class-astra-migrate-header-components.php:171
 #, php-format
 msgid "Found %d component ID that needs migration. Run without dry_run to apply changes."
 msgid_plural "Found %d component IDs that need migration. Run without dry_run to apply changes."
 msgstr[0] ""
 msgstr[1] ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:30
+msgid "Update Astra Header Builder Content"
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:31
+msgid "Updates the content of one Astra header builder component: HTML block content, button text and link, social icon links, the menu shown in a menu or off-canvas menu, account texts and links, or the toggle button label and icon. Use astra/update-header-builder to place components and astra/update-header-builder-design to style rows."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:51
+msgid "Toggle button icon (mobile-trigger component)."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:55
+msgid "Account text shown to logged-in users when the login style is \"text\"."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:59
+msgid "Account text shown to logged-out users when the logout style is \"text\"."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:64
+msgid "What logged-in users see: icon, avatar or text."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:69
+msgid "What logged-out users see: nothing, icon or text."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:71
+msgid "Account link for logged-in users. Only the given keys change."
+msgstr ""
+
+#: inc/abilities/customizer/header/class-astra-update-header-builder-content.php:72
+msgid "Account link for logged-out users. Only the given keys change."
+msgstr ""
 
 #: inc/abilities/customizer/header/class-astra-update-header-builder-design.php:25
 msgid "Update Astra Header Builder Design Options"
@@ -9993,7 +10482,7 @@ msgstr ""
 msgid "Retrieves the current Astra transparent header settings including enable state, device visibility, logo configuration, disable-on rules for specific page types, header border, and all color settings for header backgrounds, site title, menus, submenus, and content links."
 msgstr ""
 
-#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:150
+#: inc/abilities/customizer/header/transparent/class-astra-get-transparent-header.php:216
 msgid "Retrieved transparent header settings successfully."
 msgstr ""
 
@@ -11587,7 +12076,7 @@ msgid "Pages"
 msgstr ""
 
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:187
-#: inc/blog/single-blog.php:286
+#: inc/blog/single-blog.php:291
 msgid "Posts"
 msgstr ""
 
@@ -11732,13 +12221,6 @@ msgstr ""
 msgid "Border Color"
 msgstr ""
 
-#: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:826
-#: inc/core/builder/class-astra-builder-helper.php:699
-#: inc/core/builder/class-astra-builder-helper.php:901
-#: inc/customizer/configurations/builder/header/configs/account.php:95
-msgid "Account"
-msgstr ""
-
 #: inc/addons/transparent-header/classes/sections/class-astra-customizer-transparent-header-configs.php:899
 msgid "Toggle Color"
 msgstr ""
@@ -11817,13 +12299,6 @@ msgstr ""
 msgid "Secondary Menu"
 msgstr ""
 
-#: inc/admin-functions.php:42
-#: inc/core/builder/class-astra-builder-helper.php:741
-#: inc/core/builder/class-astra-builder-helper.php:896
-#: inc/customizer/configurations/builder/header/configs/mobile-menu.php:41
-msgid "Off-Canvas Menu"
-msgstr ""
-
 #: inc/admin-functions.php:56
 #: inc/customizer/configurations/builder/header/configs/header-builder.php:118
 #: inc/customizer/configurations/builder/header/configs/menu.php:38
@@ -11832,14 +12307,6 @@ msgstr ""
 
 #: inc/admin-functions.php:66
 msgid "Logged In Account Menu"
-msgstr ""
-
-#: inc/admin-functions.php:77
-#: inc/customizer/configurations/builder/footer/configs/menu-footer.php:42
-#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:89
-#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:127
-#: inc/customizer/configurations/layout/class-astra-footer-layout-configs.php:159
-msgid "Footer Menu"
 msgstr ""
 
 #: inc/blog/blog-config.php:185
@@ -12633,7 +13100,7 @@ msgstr ""
 #: inc/customizer/configurations/layout/class-astra-blog-layout-configs.php:106
 #: inc/customizer/configurations/layout/class-astra-blog-layout-configs.php:386
 #: inc/customizer/configurations/layout/class-astra-blog-single-layout-configs.php:48
-#: inc/extras.php:1303
+#: inc/extras.php:1313
 #: inc/modules/posts-structures/customizer/class-astra-posts-archive-structures-configs.php:222
 #: inc/modules/posts-structures/customizer/class-astra-posts-archive-structures-configs.php:228
 #: inc/modules/posts-structures/customizer/class-astra-posts-archive-structures-configs.php:343
@@ -13469,12 +13936,6 @@ msgstr ""
 #: inc/core/builder/class-astra-builder-helper.php:729
 #: inc/core/builder/class-astra-builder-helper.php:927
 msgid "Language Switcher"
-msgstr ""
-
-#: inc/core/builder/class-astra-builder-helper.php:735
-#: inc/core/builder/class-astra-builder-helper.php:891
-#: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:32
-msgid "Toggle Button"
 msgstr ""
 
 #: inc/core/builder/class-astra-builder-helper.php:747
@@ -14670,12 +15131,6 @@ msgstr ""
 
 #. translators: 1: index
 #: inc/customizer/configurations/builder/base/class-astra-social-icon-component-configs.php:59
-#: inc/customizer/configurations/builder/base/class-astra-social-icon-component-configs.php:352
-msgid "Social Icons"
-msgstr ""
-
-#. translators: 1: index
-#: inc/customizer/configurations/builder/base/class-astra-social-icon-component-configs.php:59
 #, php-format
 msgid "Social Icons %s"
 msgstr ""
@@ -15111,11 +15566,6 @@ msgstr ""
 
 #: inc/customizer/configurations/builder/header/configs/menu.php:338
 msgid "Stack on Responsive"
-msgstr ""
-
-#: inc/customizer/configurations/builder/header/configs/menu.php:635
-#: inc/customizer/configurations/builder/header/configs/mobile-trigger.php:62
-msgid "Menu"
 msgstr ""
 
 #: inc/customizer/configurations/builder/header/configs/menu.php:659
@@ -16140,20 +16590,20 @@ msgstr ""
 msgid "Toggle %s submenu"
 msgstr ""
 
-#: inc/extras.php:1278
+#: inc/extras.php:1288
 msgid "Thumbnail"
 msgstr ""
 
-#: inc/extras.php:1280
+#: inc/extras.php:1290
 msgid "Medium Large"
 msgstr ""
 
-#: inc/extras.php:1281
+#: inc/extras.php:1291
 msgid "Large"
 msgstr ""
 
-#: inc/extras.php:1282
-#: inc/extras.php:1289
+#: inc/extras.php:1292
+#: inc/extras.php:1299
 msgid "Full Size"
 msgstr ""
 
@@ -16301,6 +16751,10 @@ msgstr ""
 
 #: inc/lib/nps-survey/classes/nps-survey-script.php:540
 msgid "Request failed."
+msgstr ""
+
+#: inc/lib/webfont/class-astra-webfont-loader.php:813
+msgid "Once Monthly"
 msgstr ""
 
 #: inc/markup-extras.php:526
@@ -17285,6 +17739,31 @@ msgid "Get Full Control"
 msgstr ""
 
 #: admin/assets/build/dashboard-app.js:13
+msgid "Give your website a fresh look with AI"
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
+#: admin/assets/build/dashboard-app.js:16
+msgid "New"
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
+msgid "We’ll use your site’s name and pages to build a fresh design. Your live site stays exactly as it is."
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
+msgid "See my redesign"
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
+msgid "(opens in a new tab)"
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
+msgid "Opens Zip AI with your site address."
+msgstr ""
+
+#: admin/assets/build/dashboard-app.js:13
 msgid "High-Level Feature Stack"
 msgstr ""
 
@@ -18117,10 +18596,6 @@ msgstr ""
 
 #: admin/assets/build/dashboard-app.js:16
 msgid "MCP"
-msgstr ""
-
-#: admin/assets/build/dashboard-app.js:16
-msgid "New"
 msgstr ""
 
 #. translators: %s: Plugin name

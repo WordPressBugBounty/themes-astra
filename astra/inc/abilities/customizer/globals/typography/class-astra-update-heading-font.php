@@ -236,6 +236,11 @@ class Astra_Update_Heading_Font extends Astra_Abstract_Ability {
 			return;
 		}
 
+		// Skip write abilities when edit abilities are disabled, as Astra_Abstract_Ability::register() does.
+		if ( ! Astra_API_Init::get_admin_settings_option( 'enable_edit_abilities', true ) ) {
+			return;
+		}
+
 		for ( $level = 1; $level <= 6; $level++ ) {
 			$instance = new self();
 			$instance->set_level( $level );
