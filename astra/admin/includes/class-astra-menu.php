@@ -463,12 +463,13 @@ class Astra_Menu {
 			return array();
 		}
 
-		$show = self::is_site_public() && ! defined( 'ELEMENTOR_VERSION' );
+		// Paused: hidden by default for now, but the filter below can still turn it on.
+		$show = false;
 
 		/**
 		 * Filters whether the "Give your website a fresh look with AI" notice shows on the Astra dashboard.
 		 *
-		 * @param bool $show True on public block editor sites.
+		 * @param bool $show False while the nudge is paused.
 		 * @since 4.14.6
 		 */
 		if ( ! apply_filters( 'astra_show_zip_ai_redesign_notice', $show ) ) {

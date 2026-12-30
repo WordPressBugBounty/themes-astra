@@ -23,7 +23,7 @@ class Astra_Get_Global_Buttons extends Astra_Abstract_Ability {
 	public function configure() {
 		$this->id          = 'astra/get-global-buttons';
 		$this->label       = __( 'Get Astra Global Buttons', 'astra' );
-		$this->description = __( 'Retrieves the current Astra theme global button settings for both primary and secondary buttons including text colors, background colors, border colors, padding, border width, and border radius.', 'astra' );
+		$this->description = __( 'Retrieves the current Astra theme global button settings for both primary and secondary buttons including text colors, background colors, border colors, padding, border width, border radius, and typography (font family, weight, size, line height, letter spacing, text transform, text decoration).', 'astra' );
 		$this->category    = 'astra';
 	}
 
@@ -90,6 +90,22 @@ class Astra_Get_Global_Buttons extends Astra_Abstract_Ability {
 					'type'        => 'object',
 					'description' => __( 'Button border radius values.', 'astra' ),
 				),
+				'font_family'            => array(
+					'type'        => 'string',
+					'description' => __( 'Button font family. "inherit" uses the body font.', 'astra' ),
+				),
+				'font_weight'            => array(
+					'type'        => 'string',
+					'description' => __( 'Button font weight.', 'astra' ),
+				),
+				'font_size'              => array(
+					'type'        => 'object',
+					'description' => __( 'Responsive button font size. Keys: desktop, tablet, mobile, desktop-unit, tablet-unit, mobile-unit.', 'astra' ),
+				),
+				'font_extras'            => array(
+					'type'        => 'object',
+					'description' => __( 'Additional button typography settings. Keys: line-height, line-height-unit, letter-spacing, letter-spacing-unit, text-transform, text-decoration. To change them, send the matching update inputs (line_height, line_height_unit, letter_spacing, letter_spacing_unit, text_transform, text_decoration).', 'astra' ),
+				),
 			),
 		);
 
@@ -132,6 +148,9 @@ class Astra_Get_Global_Buttons extends Astra_Abstract_Ability {
 			'show button color scheme',
 			'view button spacing settings',
 			'display button border settings',
+			'get button font family',
+			'show button font size',
+			'view button typography',
 			'get current button styles',
 			'show button design settings',
 			'view button appearance',
@@ -174,6 +193,10 @@ class Astra_Get_Global_Buttons extends Astra_Abstract_Ability {
 					'padding'                => astra_get_option( 'theme-button-padding', array() ),
 					'border_width'           => astra_get_option( 'theme-button-border-group-border-size', array() ),
 					'border_radius'          => astra_get_option( 'button-radius-fields', array() ),
+					'font_family'            => (string) astra_get_option( 'font-family-button', '' ),
+					'font_weight'            => (string) astra_get_option( 'font-weight-button', '' ),
+					'font_size'              => $this->get_array_option( 'font-size-button' ),
+					'font_extras'            => $this->get_array_option( 'font-extras-button' ),
 				),
 				'secondary_button'  => array(
 					'preset'                 => $secondary_preset,
@@ -187,10 +210,27 @@ class Astra_Get_Global_Buttons extends Astra_Abstract_Ability {
 					'padding'                => astra_get_option( 'secondary-theme-button-padding', array() ),
 					'border_width'           => astra_get_option( 'secondary-theme-button-border-group-border-size', array() ),
 					'border_radius'          => astra_get_option( 'secondary-button-radius-fields', array() ),
+					'font_family'            => (string) astra_get_option( 'secondary-font-family-button', '' ),
+					'font_weight'            => (string) astra_get_option( 'secondary-font-weight-button', '' ),
+					'font_size'              => $this->get_array_option( 'secondary-font-size-button' ),
+					'font_extras'            => $this->get_array_option( 'secondary-font-extras-button' ),
 				),
 				'available_presets' => $preset_labels,
 			)
 		);
+	}
+
+	/**
+	 * Get an option that holds a map, as an array.
+	 *
+	 * @since 4.14.7
+	 * @param string $option_key Option key.
+	 * @return array
+	 */
+	private function get_array_option( $option_key ) {
+		$value = astra_get_option( $option_key, array() );
+
+		return is_array( $value ) ? $value : array();
 	}
 }
 

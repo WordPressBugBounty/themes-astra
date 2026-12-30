@@ -24,7 +24,7 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 		$this->id          = 'astra/update-global-buttons';
 		$this->category    = 'astra';
 		$this->label       = __( 'Update Astra Global Buttons', 'astra' );
-		$this->description = __( 'Updates the Astra theme global button settings for primary and/or secondary buttons. You can set button presets, text colors, background colors, border colors, padding, border width, and border radius.', 'astra' );
+		$this->description = __( 'Updates the Astra theme global button settings for primary and/or secondary buttons. You can set button presets, text colors, background colors, border colors, padding, border width, border radius, and typography (font family, weight, size, line height, letter spacing, text transform, text decoration).', 'astra' );
 
 		$this->meta = array(
 			'tool_type' => 'write',
@@ -47,8 +47,8 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 	 */
 	public function get_input_schema() {
 		return array(
-			'type'       => 'object',
-			'properties' => array(
+			'type'                 => 'object',
+			'properties'           => array(
 				'button_type'            => array(
 					'type'        => 'string',
 					'description' => __( 'Which button to update: "primary", "secondary", or "both".', 'astra' ),
@@ -95,7 +95,78 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 					'type'        => 'object',
 					'description' => __( 'Button border radius. Provide an object with desktop/tablet/mobile and top/right/bottom/left values.', 'astra' ),
 				),
+				'font_family'            => array(
+					'type'        => 'string',
+					'description' => __( 'Button font family name (e.g., "Inter", "Roboto"), or "inherit" to use the body font.', 'astra' ),
+				),
+				'font_weight'            => array(
+					'type'        => 'string',
+					'description' => __( 'Button font weight (e.g., "400", "500", "700"), or "inherit".', 'astra' ),
+				),
+				'font_size'              => array(
+					'type'                 => 'object',
+					'description'          => __( 'Button font size with separate numeric values and unit strings. Parse user input: "20px" becomes desktop:"20", desktop-unit:"px". Devices left out keep their current value.', 'astra' ),
+					'additionalProperties' => false,
+					'properties'           => array(
+						'desktop'      => array(
+							'type'        => 'string',
+							'description' => __( 'Numeric value as string (e.g., "16" not "16px").', 'astra' ),
+						),
+						'tablet'       => array(
+							'type'        => 'string',
+							'description' => __( 'Numeric value as string.', 'astra' ),
+						),
+						'mobile'       => array(
+							'type'        => 'string',
+							'description' => __( 'Numeric value as string.', 'astra' ),
+						),
+						'desktop-unit' => array(
+							'type'        => 'string',
+							'description' => __( 'Unit only: px, em, rem, or vw.', 'astra' ),
+							'enum'        => array( 'px', 'em', 'rem', 'vw' ),
+						),
+						'tablet-unit'  => array(
+							'type'        => 'string',
+							'description' => __( 'Unit only: px, em, rem, or vw.', 'astra' ),
+							'enum'        => array( 'px', 'em', 'rem', 'vw' ),
+						),
+						'mobile-unit'  => array(
+							'type'        => 'string',
+							'description' => __( 'Unit only: px, em, rem, or vw.', 'astra' ),
+							'enum'        => array( 'px', 'em', 'rem', 'vw' ),
+						),
+					),
+				),
+				'line_height'            => array(
+					'type'        => 'string',
+					'description' => __( 'Button text line height as a number without a unit (e.g., "1.2"). An empty string clears it.', 'astra' ),
+				),
+				'line_height_unit'       => array(
+					'type'        => 'string',
+					'description' => __( 'Line height unit: em, px, or rem. An empty string means a unitless multiplier.', 'astra' ),
+					'enum'        => array( 'em', 'px', 'rem', '' ),
+				),
+				'text_transform'         => array(
+					'type'        => 'string',
+					'description' => __( 'Button text transform (uppercase, lowercase, capitalize, none). An empty string clears it.', 'astra' ),
+					'enum'        => array( 'uppercase', 'lowercase', 'capitalize', 'none', '' ),
+				),
+				'letter_spacing'         => array(
+					'type'        => 'string',
+					'description' => __( 'Button letter spacing as a number without a unit (e.g., "1"). An empty string clears it.', 'astra' ),
+				),
+				'letter_spacing_unit'    => array(
+					'type'        => 'string',
+					'description' => __( 'Letter spacing unit: px, em, or rem.', 'astra' ),
+					'enum'        => array( 'px', 'em', 'rem' ),
+				),
+				'text_decoration'        => array(
+					'type'        => 'string',
+					'description' => __( 'Button text decoration (underline, line-through, initial). An empty string clears it.', 'astra' ),
+					'enum'        => array( 'underline', 'line-through', 'initial', '' ),
+				),
 			),
+			'additionalProperties' => false,
 		);
 	}
 
@@ -125,6 +196,11 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 			'set button border radius',
 			'change button to outline style',
 			'update global button styles',
+			'change button font to Inter',
+			'set button font size to 18px',
+			'make button text uppercase',
+			'set button font weight to 700',
+			'update button letter spacing',
 		);
 	}
 
@@ -142,6 +218,15 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 				/* translators: %s: button type value */
 				sprintf( __( 'Invalid button_type: %s.', 'astra' ), $button_type ),
 				__( 'Valid options: primary, secondary, both', 'astra' )
+			);
+		}
+
+		// Checked before anything is saved, so a bad value does not leave a partial update.
+		$typography_error = $this->validate_typography( $args );
+		if ( '' !== $typography_error ) {
+			return Astra_Abilities_Response::error(
+				$typography_error,
+				__( 'Send numbers without a unit (e.g., font_size.desktop "20" with desktop-unit "px") and use the listed options for weight, units, text transform and text decoration.', 'astra' )
 			);
 		}
 
@@ -276,10 +361,16 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 			}
 		}
 
+		$typography_messages = $this->update_typography( $args, $button_type );
+		if ( ! empty( $typography_messages ) ) {
+			$updated         = true;
+			$update_messages = array_merge( $update_messages, $typography_messages );
+		}
+
 		if ( ! $updated ) {
 			return Astra_Abilities_Response::error(
 				__( 'No changes specified.', 'astra' ),
-				__( 'Please provide at least one button property to update (preset, colors, padding, border_width, or border_radius).', 'astra' )
+				__( 'Please provide at least one button property to update (preset, colors, padding, border_width, border_radius, or typography).', 'astra' )
 			);
 		}
 
@@ -292,6 +383,177 @@ class Astra_Update_Global_Buttons extends Astra_Abstract_Ability {
 				'updated'     => true,
 			)
 		);
+	}
+
+	/**
+	 * Check the typography fields present in the input.
+	 *
+	 * @since 4.14.7
+	 * @param array $args Input arguments.
+	 * @return string Error message, or an empty string when the input is valid.
+	 */
+	private function validate_typography( $args ) {
+		$weights = array( 'inherit', 'normal', 'bold', '100', '200', '300', '400', '500', '600', '700', '800', '900' );
+		$weight  = isset( $args['font_weight'] ) && is_scalar( $args['font_weight'] ) ? sanitize_text_field( (string) $args['font_weight'] ) : '';
+
+		if ( '' !== $weight && ! in_array( $weight, $weights, true ) ) {
+			/* translators: %s: font weight value */
+			return sprintf( __( 'Invalid font_weight: %s. Valid options: inherit, normal, bold, 100 to 900.', 'astra' ), $weight );
+		}
+
+		$numbers = array(
+			'line_height'    => isset( $args['line_height'] ) ? $args['line_height'] : '',
+			'letter_spacing' => isset( $args['letter_spacing'] ) ? $args['letter_spacing'] : '',
+		);
+		$options = array(
+			'line_height_unit'    => array( 'em', 'px', 'rem', '' ),
+			'letter_spacing_unit' => array( 'px', 'em', 'rem' ),
+			'text_transform'      => array( 'uppercase', 'lowercase', 'capitalize', 'none', '' ),
+			'text_decoration'     => array( 'underline', 'line-through', 'initial', '' ),
+		);
+
+		if ( isset( $args['font_size'] ) && is_array( $args['font_size'] ) ) {
+			foreach ( $args['font_size'] as $key => $value ) {
+				if ( in_array( $key, array( 'desktop', 'tablet', 'mobile' ), true ) ) {
+					$numbers[ 'font_size.' . $key ] = $value;
+				} elseif ( in_array( $key, array( 'desktop-unit', 'tablet-unit', 'mobile-unit' ), true ) && ! in_array( $value, array( 'px', 'em', 'rem', 'vw' ), true ) ) {
+					/* translators: %s: field name */
+					return sprintf( __( 'Invalid %s. Valid options: px, em, rem, vw.', 'astra' ), 'font_size.' . $key );
+				}
+			}
+		}
+
+		foreach ( $numbers as $field => $value ) {
+			if ( '' !== $value && ! is_numeric( $value ) ) {
+				/* translators: %s: field name */
+				return sprintf( __( 'Invalid %s: send a number without a unit.', 'astra' ), $field );
+			}
+		}
+
+		foreach ( $options as $field => $valid ) {
+			if ( isset( $args[ $field ] ) && ! in_array( $args[ $field ], $valid, true ) ) {
+				/* translators: 1: field name, 2: valid options */
+				return sprintf( __( 'Invalid %1$s. Valid options: %2$s.', 'astra' ), $field, implode( ', ', array_filter( $valid ) ) );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Save the typography fields present in the input.
+	 *
+	 * @since 4.14.7
+	 * @param array  $args        Input arguments.
+	 * @param string $button_type primary, secondary or both.
+	 * @return array<int, string> Update messages.
+	 */
+	private function update_typography( $args, $button_type ) {
+		$messages = array();
+		$prefixes = array(
+			'primary'   => '',
+			'secondary' => 'secondary-',
+		);
+		$extras   = array(
+			'line_height'         => 'line-height',
+			'line_height_unit'    => 'line-height-unit',
+			'letter_spacing'      => 'letter-spacing',
+			'letter_spacing_unit' => 'letter-spacing-unit',
+			'text_transform'      => 'text-transform',
+			'text_decoration'     => 'text-decoration',
+		);
+
+		$font_family = isset( $args['font_family'] ) && is_scalar( $args['font_family'] ) ? $this->format_font_family( (string) $args['font_family'] ) : '';
+		$font_weight = isset( $args['font_weight'] ) && is_scalar( $args['font_weight'] ) ? sanitize_text_field( (string) $args['font_weight'] ) : '';
+		$font_size   = isset( $args['font_size'] ) && is_array( $args['font_size'] ) ? Astra_Abilities_Helper::sanitize_responsive_typo( $args['font_size'] ) : array();
+
+		foreach ( $prefixes as $type => $prefix ) {
+			if ( ! in_array( $button_type, array( $type, 'both' ), true ) ) {
+				continue;
+			}
+
+			$button_label = 'both' === $button_type ? ucfirst( $type ) . ' button' : 'Button';
+
+			if ( '' !== $font_family ) {
+				astra_update_option( $prefix . 'font-family-button', $font_family );
+				$messages[] = sprintf( '%s font family set', $button_label );
+			}
+
+			if ( '' !== $font_weight ) {
+				astra_update_option( $prefix . 'font-weight-button', $font_weight );
+				$messages[] = sprintf( '%s font weight set', $button_label );
+			}
+
+			if ( ! empty( $font_size ) ) {
+				astra_update_option( $prefix . 'font-size-button', array_merge( $this->get_saved_array( $prefix . 'font-size-button' ), $font_size ) );
+				$messages[] = sprintf( '%s font size updated', $button_label );
+			}
+
+			$font_extras = $this->get_saved_array( $prefix . 'font-extras-button' );
+			$has_extras  = false;
+
+			foreach ( $extras as $field => $key ) {
+				if ( isset( $args[ $field ] ) ) {
+					$font_extras[ $key ] = sanitize_text_field( $args[ $field ] );
+					$has_extras          = true;
+				}
+			}
+
+			if ( $has_extras ) {
+				astra_update_option( $prefix . 'font-extras-button', $font_extras );
+				$messages[] = sprintf( '%s text style updated', $button_label );
+			}
+		}
+
+		return $messages;
+	}
+
+	/**
+	 * Format a font family the way the Customizer font control saves it.
+	 *
+	 * @since 4.14.7
+	 * @param string $font_family Font family name or stack.
+	 * @return string Stored value, or an empty string when no family was given.
+	 */
+	private function format_font_family( $font_family ) {
+		$font_family = sanitize_text_field( $font_family );
+
+		// A full font stack is stored as given.
+		if ( false !== strpos( $font_family, ',' ) ) {
+			return $font_family;
+		}
+
+		$font_family = trim( $font_family, " '\"" );
+
+		if ( '' === $font_family || 'inherit' === strtolower( $font_family ) ) {
+			return '' === $font_family ? '' : 'inherit';
+		}
+
+		// System fonts are stored by name; their fallback stack is added when the CSS is built.
+		$system_fonts = Astra_Font_Families::get_system_fonts();
+		if ( isset( $system_fonts[ $font_family ] ) ) {
+			return $font_family;
+		}
+
+		$google_fonts = Astra_Font_Families::get_google_fonts();
+		$category     = isset( $google_fonts[ $font_family ][1] ) && is_string( $google_fonts[ $font_family ][1] ) ? $google_fonts[ $font_family ][1] : 'sans-serif';
+
+		return "'" . $font_family . "', " . $category;
+	}
+
+	/**
+	 * Get an array option as saved, or its default when it was never saved.
+	 *
+	 * @since 4.14.7
+	 * @param string $option_key Option key.
+	 * @return array
+	 */
+	private function get_saved_array( $option_key ) {
+		// astra_get_option() keeps the values read at the start of the request, so read what is saved.
+		$saved = astra_get_raw_options();
+		$value = is_array( $saved ) && isset( $saved[ $option_key ] ) && is_array( $saved[ $option_key ] ) ? $saved[ $option_key ] : astra_get_option( $option_key, array() );
+
+		return is_array( $value ) ? $value : array();
 	}
 }
 

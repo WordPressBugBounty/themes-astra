@@ -1,5 +1,9 @@
 *** Astra Changelog ***
 
+2026-12-30 - version 4.14.7
+* Improvement: Abilities - AI assistants can now read and update global button typography, such as font family, size and weight.
+* Fix: Dashboard - On RTL sites, Astra Pro module toggles now stay inside their switch and module names no longer show their words in reverse order.
+
 2026-12-29 - version 4.14.6
 * New: Abilities - AI assistants can now read and edit header and footer builder content like copyright, HTML, button text and links, social links, menu assignments and account text.
 * New: Abilities - AI assistants can now create navigation menus, add, edit, nest and reorder menu items, and assign menus to header, footer and account menu locations.
